@@ -7,6 +7,7 @@ import { usePathname } from "next/navigation"
 import { ShoppingBag, Menu, X, Search, User, Heart, LogOut } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { useCart } from "@/lib/cart-context"
+import { useFavorites } from "@/lib/favorites-context"
 import { cn } from "@/lib/utils"
 import { createClient } from "@/lib/supabase/client"
 import type { User as SupabaseUser } from "@supabase/supabase-js"
@@ -30,6 +31,17 @@ export function Navigation() {
   const [user, setUser] = useState<SupabaseUser | null>(null)
   const [showUserMenu, setShowUserMenu] = useState(false)
   const { itemCount, setIsOpen } = useCart()
+  
+  // Try to use favorites context (only available in shop pages)
+  let favoriteCount = 0
+  let setFavoritesOpen: ((open: boolean) => void) | null = null
+  try {
+    const favContext = useFavorites()
+    favoriteCount = favContext.favoriteCount
+    setFavoritesOpen = favContext.setIsOpen
+  } catch {
+    // Favorites context not available (not on shop pages)
+  }
   
   // Check if we're on a shop page (not homepage)
   const isShopPage = pathname?.startsWith('/shop') || pathname?.startsWith('/auth')
@@ -194,11 +206,17 @@ export function Navigation() {
               variant="ghost" 
               size="icon" 
               className={cn(
-                "hidden sm:flex transition-colors",
+                "hidden sm:flex transition-colors relative",
                 (isScrolled || isShopPage) ? "text-charcoal hover:bg-charcoal/5" : "text-cream hover:bg-cream/10"
               )}
+              onClick={() => setFavoritesOpen?.(true)}
             >
               <Heart className="h-5 w-5" />
+              {favoriteCount > 0 && (
+                <span className="absolute -top-0.5 -right-0.5 h-5 w-5 rounded-full bg-terracotta text-cream text-[10px] font-medium flex items-center justify-center animate-in zoom-in-50 duration-200">
+                  {favoriteCount}
+                </span>
+              )}
             </Button>
 
             <Button

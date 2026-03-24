@@ -4,9 +4,10 @@ import { useState, useMemo } from "react"
 import { useParams } from "next/navigation"
 import Image from "next/image"
 import Link from "next/link"
-import { ChevronDown, ChevronUp, Plus, Check, SlidersHorizontal, X, ArrowLeft } from "lucide-react"
+import { ChevronDown, ChevronUp, Plus, Check, SlidersHorizontal, X, ArrowLeft, Heart } from "lucide-react"
 import { products, categoryFilters, type Product } from "@/lib/products-data"
 import { useCart } from "@/lib/cart-context"
+import { useFavorites } from "@/lib/favorites-context"
 import { cn } from "@/lib/utils"
 
 // Category labels for categories without specific filter configs
@@ -43,8 +44,21 @@ function getDefaultFilterConfig(category: string, displayLabel: string) {
 
 function ProductCard({ product }: { product: Product }) {
   const { addItem } = useCart()
+  const { isFavorite, toggleFavorite } = useFavorites()
   const [isAdded, setIsAdded] = useState(false)
   const [selectedColor, setSelectedColor] = useState(product.colors[0])
+  const isProductFavorite = isFavorite(product.id)
+
+  const handleToggleFavorite = (e: React.MouseEvent) => {
+    e.stopPropagation()
+    toggleFavorite({
+      id: product.id,
+      name: product.name,
+      price: product.price,
+      image: product.image,
+      category: product.category,
+    })
+  }
 
   const handleAddToCart = () => {
     addItem({
@@ -75,12 +89,18 @@ function ProductCard({ product }: { product: Product }) {
           className="object-cover transition-transform duration-500 group-hover:scale-105"
         />
         
-        {/* Selected Color Indicator */}
-        <div 
-          className="absolute top-3 right-3 w-6 h-6 rounded-full border-2 border-white shadow-md transition-colors"
-          style={{ backgroundColor: selectedColor.hex }}
-          title={`Selected: ${selectedColor.name}`}
-        />
+        {/* Favorite Button */}
+        <button
+          onClick={handleToggleFavorite}
+          className={cn(
+            "absolute top-3 right-3 w-8 h-8 rounded-full flex items-center justify-center transition-all duration-300",
+            isProductFavorite
+              ? "bg-terracotta text-cream"
+              : "bg-cream/90 text-charcoal opacity-0 group-hover:opacity-100 hover:bg-cream"
+          )}
+        >
+          <Heart className={cn("h-4 w-4", isProductFavorite && "fill-current")} />
+        </button>
         
         {/* Badge */}
         {product.badge && (
@@ -256,14 +276,22 @@ export default function CategoryPage() {
     }
     
     if (selectedMaterials.length > 0) {
-      result = result.filter(p => 
-        selectedMaterials.some(m => {
-          const materialLower = p.material.toLowerCase()
-          // Check if material contains the filter ID or the filter label
-          return materialLower.includes(m.toLowerCase()) || 
-                 materialLower.includes(m.replace(/-/g, ' '))
+      result = result.filter(p => {
+        const materialLower = p.material.toLowerCase()
+        return selectedMaterials.some(filterId => {
+          // Get the filter label from the config
+          const filterDef = filterConfig.materials.find(mat => mat.id === filterId)
+          const filterLabel = filterDef?.label.toLowerCase() || filterId.toLowerCase()
+          
+          // Check multiple matching strategies:
+          // 1. Material contains the filter ID (e.g., "velvet" in "Premium Velvet")
+          // 2. Material contains the filter label
+          // 3. Filter ID is contained in material (handles partial matches)
+          return materialLower.includes(filterId.toLowerCase()) || 
+                 materialLower.includes(filterLabel) ||
+                 filterId.toLowerCase().split('-').some(word => materialLower.includes(word))
         })
-      )
+      })
     }
 
     // Sort
@@ -282,6 +310,20 @@ export default function CategoryPage() {
   const getSubcategoryCount = (subcatId: string) => {
     if (subcatId === "all") return products.filter(p => p.category === category).length
     return products.filter(p => p.category === category && p.subcategory === subcatId).length
+  }
+
+  // Get product counts for materials
+  const getMaterialCount = (materialId: string) => {
+    const filterDef = filterConfig.materials.find(mat => mat.id === materialId)
+    const filterLabel = filterDef?.label.toLowerCase() || materialId.toLowerCase()
+    
+    return products.filter(p => {
+      if (p.category !== category) return false
+      const materialLower = p.material.toLowerCase()
+      return materialLower.includes(materialId.toLowerCase()) || 
+             materialLower.includes(filterLabel) ||
+             materialId.toLowerCase().split('-').some(word => materialLower.includes(word))
+    }).length
   }
 
   const toggleSubcategory = (id: string) => {
@@ -316,29 +358,40 @@ export default function CategoryPage() {
       {/* Category Filter */}
       {filterConfig.subcategories.length > 1 && (
         <FilterSection title="Category">
-          {filterConfig.subcategories.map((subcat) => (
-            <Checkbox
-              key={subcat.id}
-              label={subcat.label}
-              checked={subcat.id === "all" ? selectedSubcategories.length === 0 : selectedSubcategories.includes(subcat.id)}
-              onChange={() => toggleSubcategory(subcat.id)}
-              count={getSubcategoryCount(subcat.id)}
-            />
-          ))}
+          {filterConfig.subcategories.map((subcat) => {
+            const count = getSubcategoryCount(subcat.id)
+            // Show "All" option always, but only show subcategories with products
+            if (subcat.id !== "all" && count === 0) return null
+            return (
+              <Checkbox
+                key={subcat.id}
+                label={subcat.label}
+                checked={subcat.id === "all" ? selectedSubcategories.length === 0 : selectedSubcategories.includes(subcat.id)}
+                onChange={() => toggleSubcategory(subcat.id)}
+                count={count}
+              />
+            )
+          })}
         </FilterSection>
       )}
 
       {/* Material Filter */}
       {filterConfig.materials.length > 0 && (
         <FilterSection title="Material">
-          {filterConfig.materials.map((material) => (
-            <Checkbox
-              key={material.id}
-              label={material.label}
-              checked={selectedMaterials.includes(material.id)}
-              onChange={() => toggleMaterial(material.id)}
-            />
-          ))}
+          {filterConfig.materials.map((material) => {
+            const count = getMaterialCount(material.id)
+            // Only show materials that have products
+            if (count === 0) return null
+            return (
+              <Checkbox
+                key={material.id}
+                label={material.label}
+                checked={selectedMaterials.includes(material.id)}
+                onChange={() => toggleMaterial(material.id)}
+                count={count}
+              />
+            )
+          })}
         </FilterSection>
       )}
     </>
