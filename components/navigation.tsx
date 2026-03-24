@@ -40,6 +40,9 @@ export function Navigation() {
   useEffect(() => {
     const supabase = createClient()
     
+    // Skip auth if Supabase is not configured
+    if (!supabase) return
+
     supabase.auth.getUser().then(({ data: { user } }) => {
       setUser(user)
     })
@@ -53,7 +56,9 @@ export function Navigation() {
 
   const handleSignOut = async () => {
     const supabase = createClient()
-    await supabase.auth.signOut()
+    if (supabase) {
+      await supabase.auth.signOut()
+    }
     setShowUserMenu(false)
   }
 
