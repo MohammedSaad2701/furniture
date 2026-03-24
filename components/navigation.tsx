@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react"
 import Link from "next/link"
 import Image from "next/image"
+import { usePathname } from "next/navigation"
 import { ShoppingBag, Menu, X, Search, User, Heart, LogOut } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { useCart } from "@/lib/cart-context"
@@ -23,11 +24,15 @@ const navLinks = [
 ]
 
 export function Navigation() {
+  const pathname = usePathname()
   const [isMenuOpen, setIsMenuOpen] = useState(false)
   const [isScrolled, setIsScrolled] = useState(false)
   const [user, setUser] = useState<SupabaseUser | null>(null)
   const [showUserMenu, setShowUserMenu] = useState(false)
   const { itemCount, setIsOpen } = useCart()
+  
+  // Check if we're on a shop page (not homepage)
+  const isShopPage = pathname?.startsWith('/shop') || pathname?.startsWith('/auth')
 
   useEffect(() => {
     const handleScroll = () => {
@@ -66,7 +71,7 @@ export function Navigation() {
     <header 
       className={cn(
         "fixed top-0 left-0 right-0 z-50 transition-all duration-500",
-        isScrolled 
+        isScrolled || isShopPage
           ? "bg-cream/95 backdrop-blur-xl border-b border-charcoal/5 shadow-sm" 
           : "bg-transparent"
       )}
@@ -79,7 +84,7 @@ export function Navigation() {
             href="/" 
             className={cn(
               "font-serif text-xl lg:text-2xl tracking-[0.15em] transition-colors duration-300",
-              isScrolled ? "text-charcoal" : "text-cream"
+              (isScrolled || isShopPage) ? "text-charcoal" : "text-cream"
             )}
           >
             FORMA
@@ -95,9 +100,10 @@ export function Navigation() {
                   "text-sm tracking-wide transition-all duration-300 hover:opacity-70",
                   link.highlight 
                     ? "text-terracotta font-medium" 
-                    : isScrolled 
+                    : (isScrolled || isShopPage)
                       ? "text-charcoal" 
-                      : "text-cream"
+                      : "text-cream",
+                  pathname === link.href && "font-medium underline underline-offset-4"
                 )}
               >
                 {link.label}
@@ -112,7 +118,7 @@ export function Navigation() {
               size="icon" 
               className={cn(
                 "hidden sm:flex transition-colors",
-                isScrolled ? "text-charcoal hover:bg-charcoal/5" : "text-cream hover:bg-cream/10"
+                (isScrolled || isShopPage) ? "text-charcoal hover:bg-charcoal/5" : "text-cream hover:bg-cream/10"
               )}
             >
               <Search className="h-5 w-5" />
@@ -125,7 +131,7 @@ export function Navigation() {
                 size="icon" 
                 className={cn(
                   "hidden sm:flex transition-colors",
-                  isScrolled ? "text-charcoal hover:bg-charcoal/5" : "text-cream hover:bg-cream/10"
+                  (isScrolled || isShopPage) ? "text-charcoal hover:bg-charcoal/5" : "text-cream hover:bg-cream/10"
                 )}
                 onClick={() => {
                   if (user) {
@@ -189,7 +195,7 @@ export function Navigation() {
               size="icon" 
               className={cn(
                 "hidden sm:flex transition-colors",
-                isScrolled ? "text-charcoal hover:bg-charcoal/5" : "text-cream hover:bg-cream/10"
+                (isScrolled || isShopPage) ? "text-charcoal hover:bg-charcoal/5" : "text-cream hover:bg-cream/10"
               )}
             >
               <Heart className="h-5 w-5" />
@@ -200,7 +206,7 @@ export function Navigation() {
               size="icon"
               className={cn(
                 "relative transition-colors",
-                isScrolled ? "text-charcoal hover:bg-charcoal/5" : "text-cream hover:bg-cream/10"
+                (isScrolled || isShopPage) ? "text-charcoal hover:bg-charcoal/5" : "text-cream hover:bg-cream/10"
               )}
               onClick={() => setIsOpen(true)}
             >
@@ -218,7 +224,7 @@ export function Navigation() {
               size="icon"
               className={cn(
                 "lg:hidden transition-colors",
-                isScrolled ? "text-charcoal hover:bg-charcoal/5" : "text-cream hover:bg-cream/10"
+                (isScrolled || isShopPage) ? "text-charcoal hover:bg-charcoal/5" : "text-cream hover:bg-cream/10"
               )}
               onClick={() => setIsMenuOpen(!isMenuOpen)}
             >

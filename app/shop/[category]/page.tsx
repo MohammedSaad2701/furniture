@@ -44,11 +44,12 @@ function getDefaultFilterConfig(category: string, displayLabel: string) {
 function ProductCard({ product }: { product: Product }) {
   const { addItem } = useCart()
   const [isAdded, setIsAdded] = useState(false)
+  const [selectedColor, setSelectedColor] = useState(product.colors[0])
 
   const handleAddToCart = () => {
     addItem({
-      id: product.id,
-      name: product.name,
+      id: `${product.id}-${selectedColor.name.toLowerCase().replace(/\s+/g, '-')}`,
+      name: `${product.name} - ${selectedColor.name}`,
       price: product.price,
       image: product.image,
     })
@@ -72,6 +73,13 @@ function ProductCard({ product }: { product: Product }) {
           alt={product.name}
           fill
           className="object-cover transition-transform duration-500 group-hover:scale-105"
+        />
+        
+        {/* Selected Color Indicator */}
+        <div 
+          className="absolute top-3 right-3 w-6 h-6 rounded-full border-2 border-white shadow-md transition-colors"
+          style={{ backgroundColor: selectedColor.hex }}
+          title={`Selected: ${selectedColor.name}`}
         />
         
         {/* Badge */}
@@ -109,12 +117,18 @@ function ProductCard({ product }: { product: Product }) {
         </h3>
         <p className="text-sm text-charcoal/60 mt-0.5">{product.description}</p>
         
-        {/* Color Swatches */}
+        {/* Color Swatches - Now Interactive */}
         <div className="flex items-center gap-1.5 mt-3">
           {product.colors.slice(0, 4).map((color) => (
             <button
               key={color.name}
-              className="w-6 h-6 rounded border border-charcoal/10 hover:scale-110 transition-transform"
+              onClick={() => setSelectedColor(color)}
+              className={cn(
+                "w-6 h-6 rounded transition-all",
+                selectedColor.name === color.name 
+                  ? "ring-2 ring-charcoal ring-offset-1 scale-110" 
+                  : "border border-charcoal/10 hover:scale-110"
+              )}
               style={{ backgroundColor: color.hex }}
               title={color.name}
             />
@@ -125,10 +139,13 @@ function ProductCard({ product }: { product: Product }) {
             </span>
           )}
         </div>
+        
+        {/* Selected Color Name */}
+        <p className="text-xs text-charcoal/60 mt-1.5">{selectedColor.name}</p>
 
         {/* Size info */}
         {product.sizes && (
-          <p className="text-xs text-charcoal/50 mt-2">{product.sizes[0]}</p>
+          <p className="text-xs text-charcoal/50 mt-1">{product.sizes[0]}</p>
         )}
 
         {/* Price */}
@@ -240,9 +257,12 @@ export default function CategoryPage() {
     
     if (selectedMaterials.length > 0) {
       result = result.filter(p => 
-        selectedMaterials.some(m => 
-          p.material.toLowerCase().includes(m)
-        )
+        selectedMaterials.some(m => {
+          const materialLower = p.material.toLowerCase()
+          // Check if material contains the filter ID or the filter label
+          return materialLower.includes(m.toLowerCase()) || 
+                 materialLower.includes(m.replace(/-/g, ' '))
+        })
       )
     }
 
