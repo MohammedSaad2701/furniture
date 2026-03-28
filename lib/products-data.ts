@@ -23,932 +23,484 @@ export interface Product {
   selectedColor?: string
 }
 
+
+
 export const products: Product[] = [
-  // Living Room - Sofas
   {
-    id: "verde-modular-chair",
-    name: "Verde Modular Chair",
-    description: "Modular, Low-Profile",
-    material: "Premium Velvet",
-    price: 4890,
-    image: "/images/verde-chair.jpg",
-    badge: "Bestseller",
-    category: "sofas",
-    subcategory: "modular-sofas",
-    colors: [
-      { name: "Sage", hex: "#8B9A7D" },
-      { name: "Terracotta", hex: "#C87941" },
-    ],
+    "id": "modern-wood-bed",
+    "name": "Platform Oak Bed",
+    "description": "Minimalist Wooden Frame, Queen",
+    "material": "Wood",
+    "price": 4200,
+    "image": "/images/modern_bed.png",
+    "badge": "New",
+    "category": "beds",
+    "subcategory": "platform-beds",
+    "colors": [
+      {
+        "name": "Natural Oak",
+        "hex": "#C4A86B"
+      }
+    ]
   },
   {
-    id: "terracotta-cloud-chair",
-    name: "Terracotta Cloud Chair",
-    description: "Machine Washable Cover, Feather-filled",
-    material: "Terracotta Velvet",
-    price: 5250,
-    image: "/images/terracotta-chair.jpg",
-    badge: "New",
-    category: "sofas",
-    subcategory: "lounge-chairs",
-    colors: [
-      { name: "Terracotta", hex: "#C87941" },
-      { name: "Cream", hex: "#F5F0E8" },
-    ],
+    "id": "outdoor-patio-set",
+    "name": "Rattan Patio Set",
+    "description": "Weather-resistant, 3-Piece Sofa",
+    "material": "Rattan",
+    "price": 5490,
+    "image": "/images/outdoor_patio_set.png",
+    "badge": "Bestseller",
+    "category": "outdoor",
+    "subcategory": "outdoor-lounging",
+    "colors": [
+      {
+        "name": "Gray",
+        "hex": "#9CA3AF"
+      },
+      {
+        "name": "White",
+        "hex": "#FFFFFF"
+      }
+    ]
   },
   {
-    id: "sage-copper-lounge",
-    name: "Sage Copper Lounge",
-    description: "Spill-Resistant, Removable Covers",
-    material: "Sage Velvet",
-    price: 4675,
-    image: "/images/sage-lounge.jpg",
-    badge: "Limited",
-    category: "chairs",
-    subcategory: "lounge-chairs",
-    colors: [
-      { name: "Sage", hex: "#8B9A7D" },
-      { name: "Charcoal", hex: "#36454F" },
-    ],
+    "id": "3-seater-sofa",
+    "name": "Dawson 3 Seater Sofa",
+    "description": "Machine Washable, Feather-filled",
+    "material": "Fabric",
+    "price": 2897,
+    "originalPrice": 3200,
+    "image": "/images/3-seater-sofa.jpg",
+    "badge": "Sale",
+    "category": "sofas",
+    "subcategory": "3-seater-sofas",
+    "colors": [
+      {
+        "name": "Gray",
+        "hex": "#9CA3AF"
+      },
+      {
+        "name": "Cream",
+        "hex": "#F5F0E8"
+      }
+    ]
   },
   {
-    id: "cloud-sofa-ivory",
-    name: "Cloud Sofa",
-    description: "Deep Seat, Ultra Comfortable",
-    material: "Ivory Bouclé",
-    price: 8950,
-    image: "/images/cloud-sofa.jpg",
-    category: "sofas",
-    subcategory: "3-seater-sofas",
-    colors: [
-      { name: "Ivory", hex: "#F5F0E8" },
-      { name: "Charcoal", hex: "#36454F" },
-      { name: "Sage", hex: "#8B9A7D" },
-    ],
-    sizes: ["2 sizes available"],
+    "id": "accent-chair",
+    "name": "Bordeaux Accent Chair",
+    "description": "Statement Piece, Curved Design",
+    "material": "Velvet",
+    "price": 3890,
+    "image": "/images/accent-chair.jpg",
+    "badge": "New",
+    "category": "chairs",
+    "subcategory": "accent-chairs",
+    "colors": [
+      {
+        "name": "Burgundy",
+        "hex": "#722F37"
+      },
+      {
+        "name": "Emerald",
+        "hex": "#2E5847"
+      }
+    ]
   },
   {
-    id: "modular-sectional",
-    name: "Jonathan Extended Sectional",
-    description: "Modular, Low-Profile",
-    material: "Performance Fabric",
-    price: 3796,
-    image: "/images/modular-sectional.jpg",
-    badge: "Bestseller",
-    category: "sofas",
-    subcategory: "sectional-sofas",
-    colors: [
-      { name: "Cream", hex: "#F5F0E8" },
-      { name: "Gray", hex: "#9CA3AF" },
-    ],
+    "id": "bar-stool",
+    "name": "Milano Bar Stool",
+    "description": "Counter Height, Swivel Base",
+    "material": "Leather",
+    "price": 890,
+    "image": "/images/bar-stool.jpg",
+    "badge": "Bestseller",
+    "category": "chairs",
+    "subcategory": "bar-stools",
+    "colors": [
+      {
+        "name": "Black",
+        "hex": "#1A1A1A"
+      },
+      {
+        "name": "Terracotta",
+        "hex": "#C87941"
+      }
+    ]
   },
   {
-    id: "3-seater-sofa",
-    name: "Dawson 3 Seater Sofa",
-    description: "Machine Washable, Feather-filled",
-    material: "Premium Fabric",
-    price: 2897,
-    originalPrice: 3200,
-    image: "/images/3-seater-sofa.jpg",
-    badge: "Sale",
-    category: "sofas",
-    subcategory: "3-seater-sofas",
-    colors: [
-      { name: "Cream", hex: "#F5F0E8" },
-      { name: "Gray", hex: "#9CA3AF" },
-    ],
+    "id": "chaise-lounge",
+    "name": "Meridian Chaise Lounge",
+    "description": "Elegant, Extended Comfort",
+    "material": "Velvet",
+    "price": 3450,
+    "image": "/images/chaise-lounge.jpg",
+    "category": "sofas",
+    "subcategory": "chaise-lounges",
+    "colors": [
+      {
+        "name": "Beige",
+        "hex": "#F5F5DC"
+      },
+      {
+        "name": "Sage",
+        "hex": "#8B9A7D"
+      }
+    ]
   },
   {
-    id: "loveseat-sofa",
-    name: "Agnes Slipcover Loveseat",
-    description: "Hidden Storage, Machine Washable",
-    material: "Premium Linen",
-    price: 2419,
-    originalPrice: 2548,
-    image: "/images/loveseat.jpg",
-    badge: "Sale",
-    category: "sofas",
-    subcategory: "loveseats",
-    colors: [
-      { name: "Cream", hex: "#F5F0E8" },
-      { name: "Charcoal", hex: "#36454F" },
-      { name: "Navy", hex: "#1E3A5F" },
+    "id": "cloud-sofa",
+    "name": "Cloud Sofa",
+    "description": "Deep Seat, Ultra Comfortable",
+    "material": "Boucle",
+    "price": 8950,
+    "image": "/images/cloud-sofa.jpg",
+    "badge": "Limited",
+    "category": "sofas",
+    "subcategory": "3-seater-sofas",
+    "colors": [
+      {
+        "name": "Ivory",
+        "hex": "#F5F0E8"
+      },
+      {
+        "name": "Charcoal",
+        "hex": "#36454F"
+      }
     ],
-    sizes: ["2 sizes available"],
+    "sizes": [
+      "2 sizes available"
+    ]
   },
   {
-    id: "ottoman-terracotta",
-    name: "Mori Ottoman",
-    description: "Versatile, Soft Top",
-    material: "Terracotta Velvet",
-    price: 890,
-    image: "/images/ottoman.jpg",
-    badge: "New",
-    category: "sofas",
-    subcategory: "footstools-ottomans",
-    colors: [
-      { name: "Terracotta", hex: "#C87941" },
-      { name: "Sage", hex: "#8B9A7D" },
-    ],
+    "id": "collection-artistic",
+    "name": "Ceramic Vase Collection",
+    "description": "Set of 3, Artisan Made",
+    "material": "Ceramic",
+    "price": 290,
+    "badge": "Sale",
+    "originalPrice": 350,
+    "image": "/images/collection-artistic.jpg",
+    "category": "accessories",
+    "subcategory": "decor",
+    "colors": [
+      {
+        "name": "Terracotta",
+        "hex": "#C87941"
+      },
+      {
+        "name": "White",
+        "hex": "#FFFFFF"
+      }
+    ]
   },
   {
-    id: "chaise-lounge",
-    name: "Meridian Chaise Lounge",
-    description: "Elegant, Extended Comfort",
-    material: "Sage Velvet",
-    price: 3450,
-    image: "/images/chaise-lounge.jpg",
-    category: "sofas",
-    subcategory: "chaise-lounges",
-    colors: [
-      { name: "Sage", hex: "#8B9A7D" },
-      { name: "Terracotta", hex: "#C87941" },
-    ],
+    "id": "collection-cloud",
+    "name": "Cloud Sideboard",
+    "description": "Hand-crafted Details, Brass Hardware",
+    "material": "Wood",
+    "price": 2490,
+    "image": "/images/collection-cloud.jpg",
+    "category": "storage",
+    "subcategory": "sideboards",
+    "colors": [
+      {
+        "name": "White",
+        "hex": "#FFFFFF"
+      },
+      {
+        "name": "Natural",
+        "hex": "#D4C4A8"
+      }
+    ]
   },
   {
-    id: "leather-sectional",
-    name: "Milano Leather Sectional",
-    description: "Italian Leather, L-Shaped Design",
-    material: "Premium Leather",
-    price: 12500,
-    image: "/images/modular-sectional.jpg",
-    badge: "Limited",
-    category: "sofas",
-    subcategory: "sectional-sofas",
-    colors: [
-      { name: "Cognac", hex: "#9A4E1C" },
-      { name: "Black", hex: "#1A1A1A" },
-      { name: "Cream", hex: "#F5F0E8" },
-    ],
+    "id": "collection-modern",
+    "name": "Arc Floor Lamp",
+    "description": "Adjustable Height, Dimmable",
+    "material": "Brass",
+    "price": 790,
+    "image": "/images/collection-modern.jpg",
+    "category": "accessories",
+    "subcategory": "lighting",
+    "colors": [
+      {
+        "name": "Brass",
+        "hex": "#B5A642"
+      },
+      {
+        "name": "Black",
+        "hex": "#1A1A1A"
+      }
+    ]
   },
   {
-    id: "boucle-modular",
-    name: "Cirrus Modular Sofa",
-    description: "Cloud-like Comfort, Configurable",
-    material: "Cream Bouclé",
-    price: 7890,
-    image: "/images/cloud-sofa.jpg",
-    badge: "New",
-    category: "sofas",
-    subcategory: "modular-sofas",
-    colors: [
-      { name: "Cream", hex: "#F5F0E8" },
-      { name: "Oat", hex: "#E8DFD0" },
-    ],
+    "id": "collection-modular",
+    "name": "Modular Bookshelf System",
+    "description": "Customizable, Expandable",
+    "material": "Oak",
+    "price": 2890,
+    "image": "/images/collection-modular.jpg",
+    "badge": "Bestseller",
+    "category": "storage",
+    "subcategory": "bookcases",
+    "colors": [
+      {
+        "name": "Natural Oak",
+        "hex": "#C4A86B"
+      },
+      {
+        "name": "White",
+        "hex": "#FFFFFF"
+      }
+    ]
   },
   {
-    id: "performance-sofa",
-    name: "Family-Friendly Sofa",
-    description: "Stain-Resistant, Pet-Friendly",
-    material: "Performance Fabric",
-    price: 3290,
-    image: "/images/3-seater-sofa.jpg",
-    badge: "Bestseller",
-    category: "sofas",
-    subcategory: "3-seater-sofas",
-    colors: [
-      { name: "Charcoal", hex: "#36454F" },
-      { name: "Navy", hex: "#1E3A5F" },
-      { name: "Sage", hex: "#8B9A7D" },
-    ],
+    "id": "desk-chair",
+    "name": "Executive Desk Chair",
+    "description": "Ergonomic, Premium Comfort",
+    "material": "Leather",
+    "price": 3450,
+    "image": "/images/desk-chair.jpg",
+    "badge": "Limited",
+    "category": "chairs",
+    "subcategory": "desk-chairs",
+    "colors": [
+      {
+        "name": "Cognac",
+        "hex": "#9A4E1C"
+      },
+      {
+        "name": "Black",
+        "hex": "#1A1A1A"
+      }
+    ]
   },
   {
-    id: "velvet-ottoman-large",
-    name: "Grand Velvet Ottoman",
-    description: "Extra Large, Storage Inside",
-    material: "Navy Velvet",
-    price: 1290,
-    image: "/images/ottoman.jpg",
-    category: "sofas",
-    subcategory: "footstools-ottomans",
-    colors: [
-      { name: "Navy", hex: "#1E3A5F" },
-      { name: "Emerald", hex: "#2E5847" },
-      { name: "Burgundy", hex: "#722F37" },
-    ],
+    "id": "dining-chair",
+    "name": "Nordic Dining Chair",
+    "description": "Scandinavian, Minimalist",
+    "material": "Wood",
+    "price": 1290,
+    "image": "/images/dining-chair.jpg",
+    "category": "chairs",
+    "subcategory": "dining-chairs",
+    "colors": [
+      {
+        "name": "Natural Oak",
+        "hex": "#C4A86B"
+      },
+      {
+        "name": "Black",
+        "hex": "#1A1A1A"
+      }
+    ]
   },
   {
-    id: "linen-loveseat",
-    name: "Provence Linen Loveseat",
-    description: "French-Inspired, Relaxed Fit",
-    material: "Natural Linen",
-    price: 2890,
-    image: "/images/loveseat.jpg",
-    category: "sofas",
-    subcategory: "loveseats",
-    colors: [
-      { name: "Natural", hex: "#D4C4A8" },
-      { name: "White", hex: "#FFFFFF" },
-    ],
-  },
-  // Chairs
-  {
-    id: "burgundy-accent",
-    name: "Bordeaux Accent Chair",
-    description: "Statement Piece, Curved Design",
-    material: "Burgundy Velvet",
-    price: 3890,
-    image: "/images/accent-chair.jpg",
-    badge: "New",
-    category: "chairs",
-    subcategory: "accent-chairs",
-    colors: [
-      { name: "Burgundy", hex: "#722F37" },
-      { name: "Emerald", hex: "#2E5847" },
-    ],
+    "id": "hero-living-room",
+    "name": "Handwoven Area Rug",
+    "description": "8x10, Natural Fibers",
+    "material": "Wool",
+    "price": 1290,
+    "badge": "New",
+    "image": "/images/hero-living-room.jpg",
+    "category": "accessories",
+    "subcategory": "rugs",
+    "colors": [
+      {
+        "name": "Natural",
+        "hex": "#D4C4A8"
+      },
+      {
+        "name": "Charcoal",
+        "hex": "#36454F"
+      }
+    ]
   },
   {
-    id: "olive-lounge",
-    name: "Olive Curve Lounge",
-    description: "Mid-Century, Comfortable",
-    material: "Olive Leather",
-    price: 5475,
-    image: "/images/lounge-set.jpg",
-    category: "chairs",
-    subcategory: "lounge-chairs",
-    colors: [
-      { name: "Olive", hex: "#556B2F" },
-      { name: "Cognac", hex: "#9A4E1C" },
-    ],
+    "id": "lounge-set",
+    "name": "Olive Curve Lounge Set",
+    "description": "Mid-Century, Comfortable",
+    "material": "Leather",
+    "price": 5475,
+    "image": "/images/lounge-set.jpg",
+    "category": "chairs",
+    "subcategory": "lounge-chairs",
+    "colors": [
+      {
+        "name": "Olive",
+        "hex": "#556B2F"
+      },
+      {
+        "name": "Cognac",
+        "hex": "#9A4E1C"
+      }
+    ]
   },
   {
-    id: "oak-dining-chair",
-    name: "Nordic Dining Chair",
-    description: "Scandinavian, Minimalist",
-    material: "Natural Linen",
-    price: 1290,
-    image: "/images/dining-chair.jpg",
-    category: "chairs",
-    subcategory: "dining-chairs",
-    colors: [
-      { name: "Natural", hex: "#D4C4A8" },
-      { name: "Charcoal", hex: "#36454F" },
-    ],
+    "id": "loveseat",
+    "name": "Provence Linen Loveseat",
+    "description": "French-Inspired, Relaxed Fit",
+    "material": "Linen",
+    "price": 2890,
+    "image": "/images/loveseat.jpg",
+    "category": "sofas",
+    "subcategory": "loveseats",
+    "colors": [
+      {
+        "name": "Natural",
+        "hex": "#D4C4A8"
+      },
+      {
+        "name": "White",
+        "hex": "#FFFFFF"
+      }
+    ]
   },
   {
-    id: "executive-desk-chair",
-    name: "Executive Desk Chair",
-    description: "Ergonomic, Premium Comfort",
-    material: "Cognac Leather",
-    price: 3450,
-    image: "/images/desk-chair.jpg",
-    badge: "Limited",
-    category: "chairs",
-    subcategory: "desk-chairs",
-    colors: [
-      { name: "Cognac", hex: "#9A4E1C" },
-      { name: "Black", hex: "#1A1A1A" },
-    ],
+    "id": "material-pistachio",
+    "name": "Pistachio Throw Pillow",
+    "description": "Ultra-soft Linen",
+    "material": "Linen",
+    "price": 190,
+    "image": "/images/material-pistachio.jpg",
+    "category": "accessories",
+    "subcategory": "pillows",
+    "colors": [
+      {
+        "name": "Sage",
+        "hex": "#8B9A7D"
+      },
+      {
+        "name": "Cream",
+        "hex": "#F5F0E8"
+      }
+    ]
   },
   {
-    id: "bar-stool-terracotta",
-    name: "Milano Bar Stool",
-    description: "Counter Height, Swivel Base",
-    material: "Terracotta Leather",
-    price: 890,
-    image: "/images/bar-stool.jpg",
-    badge: "New",
-    category: "chairs",
-    subcategory: "bar-stools",
-    colors: [
-      { name: "Terracotta", hex: "#C87941" },
-      { name: "Black", hex: "#1A1A1A" },
-    ],
+    "id": "modular-sectional",
+    "name": "Milano Sectional",
+    "description": "Deep Comfort",
+    "material": "Fabric",
+    "price": 3796,
+    "image": "/images/modular-sectional.jpg",
+    "badge": "Bestseller",
+    "category": "sofas",
+    "subcategory": "sectional-sofas",
+    "colors": [
+      {
+        "name": "Charcoal",
+        "hex": "#36454F"
+      },
+      {
+        "name": "Cream",
+        "hex": "#F5F0E8"
+      }
+    ]
   },
   {
-    id: "velvet-armchair",
-    name: "Kingsley Velvet Armchair",
-    description: "Tufted Back, Solid Wood Legs",
-    material: "Emerald Velvet",
-    price: 2490,
-    image: "/images/accent-chair.jpg",
-    category: "chairs",
-    subcategory: "armchairs",
-    colors: [
-      { name: "Emerald", hex: "#2E5847" },
-      { name: "Navy", hex: "#1E3A5F" },
-      { name: "Burgundy", hex: "#722F37" },
-    ],
+    "id": "nav-collection",
+    "name": "Gallery Console Table",
+    "description": "Narrow Profile, Perfect for Hallways",
+    "material": "Walnut",
+    "price": 1490,
+    "image": "/images/nav-collection.jpg",
+    "category": "tables",
+    "subcategory": "console-tables",
+    "colors": [
+      {
+        "name": "Walnut",
+        "hex": "#5D432C"
+      },
+      {
+        "name": "Black",
+        "hex": "#1A1A1A"
+      }
+    ]
   },
   {
-    id: "woven-dining-chair",
-    name: "Coastal Woven Dining Chair",
-    description: "Set of 2, Natural Materials",
-    material: "Natural Linen",
-    price: 890,
-    image: "/images/dining-chair.jpg",
-    badge: "Sale",
-    originalPrice: 1090,
-    category: "chairs",
-    subcategory: "dining-chairs",
-    colors: [
-      { name: "Natural", hex: "#D4C4A8" },
-      { name: "Black", hex: "#1A1A1A" },
-    ],
+    "id": "ottoman",
+    "name": "Mori Ottoman",
+    "description": "Versatile, Soft Top",
+    "material": "Velvet",
+    "price": 890,
+    "image": "/images/ottoman.jpg",
+    "badge": "New",
+    "category": "sofas",
+    "subcategory": "footstools-ottomans",
+    "colors": [
+      {
+        "name": "Navy",
+        "hex": "#1E3A5F"
+      },
+      {
+        "name": "Terracotta",
+        "hex": "#C87941"
+      }
+    ]
   },
   {
-    id: "leather-accent-chair",
-    name: "Vintage Leather Accent Chair",
-    description: "Distressed Finish, Character Piece",
-    material: "Aged Leather",
-    price: 3890,
-    image: "/images/lounge-set.jpg",
-    badge: "Limited",
-    category: "chairs",
-    subcategory: "accent-chairs",
-    colors: [
-      { name: "Cognac", hex: "#9A4E1C" },
-      { name: "Tobacco", hex: "#7B5544" },
-    ],
+    "id": "sage-lounge",
+    "name": "Haven Fabric Lounge Chair",
+    "description": "Deep Seat, Extra Comfortable",
+    "material": "Fabric",
+    "price": 2190,
+    "image": "/images/sage-lounge.jpg",
+    "category": "chairs",
+    "subcategory": "lounge-chairs",
+    "colors": [
+      {
+        "name": "Sage",
+        "hex": "#8B9A7D"
+      },
+      {
+        "name": "Cream",
+        "hex": "#F5F0E8"
+      }
+    ]
   },
   {
-    id: "fabric-lounge-chair",
-    name: "Haven Fabric Lounge Chair",
-    description: "Deep Seat, Extra Comfortable",
-    material: "Soft Fabric",
-    price: 2190,
-    image: "/images/sage-lounge.jpg",
-    category: "chairs",
-    subcategory: "lounge-chairs",
-    colors: [
-      { name: "Sage", hex: "#8B9A7D" },
-      { name: "Cream", hex: "#F5F0E8" },
-      { name: "Charcoal", hex: "#36454F" },
-    ],
+    "id": "terracotta-chair",
+    "name": "Terracotta Lounge Chair",
+    "description": "Feather-filled",
+    "material": "Velvet",
+    "price": 5250,
+    "image": "/images/terracotta-chair.jpg",
+    "badge": "New",
+    "category": "chairs",
+    "subcategory": "lounge-chairs",
+    "colors": [
+      {
+        "name": "Terracotta",
+        "hex": "#C87941"
+      },
+      {
+        "name": "Cream",
+        "hex": "#F5F0E8"
+      }
+    ]
   },
   {
-    id: "counter-bar-stool",
-    name: "Industrial Counter Stool",
-    description: "Metal Frame, Leather Seat",
-    material: "Black Leather",
-    price: 590,
-    image: "/images/bar-stool.jpg",
-    category: "chairs",
-    subcategory: "bar-stools",
-    colors: [
-      { name: "Black", hex: "#1A1A1A" },
-      { name: "Brown", hex: "#654321" },
-    ],
-  },
-  // Tables
-  {
-    id: "oak-dining-table",
-    name: "Nordic Oak Dining Table",
-    description: "Seats 6-8, Solid Construction",
-    material: "Natural Oak Wood",
-    price: 4250,
-    image: "/images/cloud-sofa.jpg",
-    badge: "Bestseller",
-    category: "tables",
-    subcategory: "dining-tables",
-    colors: [
-      { name: "Natural Oak", hex: "#C4A86B" },
-      { name: "Walnut", hex: "#5D432C" },
-    ],
-  },
-  {
-    id: "marble-coffee-table",
-    name: "Carrara Coffee Table",
-    description: "Italian Marble Top, Brass Base",
-    material: "White Marble",
-    price: 2890,
-    image: "/images/collection-modern.jpg",
-    badge: "New",
-    category: "tables",
-    subcategory: "coffee-tables",
-    colors: [
-      { name: "White Marble", hex: "#F5F5F5" },
-      { name: "Black Marble", hex: "#2D2D2D" },
-    ],
-  },
-  {
-    id: "glass-side-table",
-    name: "Lucent Side Table",
-    description: "Tempered Glass, Minimal Design",
-    material: "Clear Glass",
-    price: 890,
-    image: "/images/collection-artistic.jpg",
-    category: "tables",
-    subcategory: "side-tables",
-    colors: [
-      { name: "Clear", hex: "#E8F4F8" },
-      { name: "Smoke", hex: "#6B7280" },
-    ],
-  },
-  {
-    id: "walnut-console-table",
-    name: "Heritage Console Table",
-    description: "Entry-way Statement Piece",
-    material: "Walnut Wood",
-    price: 1950,
-    image: "/images/collection-modular.jpg",
-    badge: "Limited",
-    category: "tables",
-    subcategory: "console-tables",
-    colors: [
-      { name: "Walnut", hex: "#5D432C" },
-      { name: "Natural Oak", hex: "#C4A86B" },
-    ],
-  },
-  {
-    id: "round-dining-table",
-    name: "Oslo Round Dining Table",
-    description: "Seats 4, Perfect for Small Spaces",
-    material: "White Oak Wood",
-    price: 2450,
-    image: "/images/modular-sectional.jpg",
-    category: "tables",
-    subcategory: "dining-tables",
-    colors: [
-      { name: "White Oak", hex: "#E8DFD0" },
-      { name: "Ebony", hex: "#1A1A1A" },
-    ],
-  },
-  {
-    id: "nesting-tables",
-    name: "Trio Nesting Tables",
-    description: "Set of 3, Space-Saving Design",
-    material: "Metal & Glass",
-    price: 1290,
-    badge: "Sale",
-    originalPrice: 1490,
-    image: "/images/3-seater-sofa.jpg",
-    category: "tables",
-    subcategory: "side-tables",
-    colors: [
-      { name: "Gold", hex: "#D4AF37" },
-      { name: "Silver", hex: "#C0C0C0" },
-    ],
-  },
-  {
-    id: "extendable-dining-table",
-    name: "Expandable Family Dining Table",
-    description: "Seats 8-12, Extension Leaf",
-    material: "Solid Oak Wood",
-    price: 5890,
-    image: "/images/cloud-sofa.jpg",
-    badge: "New",
-    category: "tables",
-    subcategory: "dining-tables",
-    colors: [
-      { name: "Natural Oak", hex: "#C4A86B" },
-      { name: "Black Oak", hex: "#2D2D2D" },
-    ],
-  },
-  {
-    id: "marble-side-table",
-    name: "Pedestal Marble Side Table",
-    description: "Sculptural Base, Statement Piece",
-    material: "Green Marble",
-    price: 1690,
-    image: "/images/collection-artistic.jpg",
-    category: "tables",
-    subcategory: "side-tables",
-    colors: [
-      { name: "Green Marble", hex: "#3D5C4E" },
-      { name: "White Marble", hex: "#F5F5F5" },
-    ],
-  },
-  {
-    id: "industrial-coffee-table",
-    name: "Forge Coffee Table",
-    description: "Reclaimed Wood Top, Metal Base",
-    material: "Reclaimed Wood",
-    price: 1890,
-    image: "/images/collection-modern.jpg",
-    badge: "Bestseller",
-    category: "tables",
-    subcategory: "coffee-tables",
-    colors: [
-      { name: "Rustic Brown", hex: "#8B4513" },
-      { name: "Gray Wash", hex: "#9CA3AF" },
-    ],
-  },
-  {
-    id: "slim-console-table",
-    name: "Gallery Console Table",
-    description: "Narrow Profile, Perfect for Hallways",
-    material: "White Oak Wood",
-    price: 1490,
-    image: "/images/collection-modular.jpg",
-    category: "tables",
-    subcategory: "console-tables",
-    colors: [
-      { name: "White Oak", hex: "#E8DFD0" },
-      { name: "Walnut", hex: "#5D432C" },
-    ],
-  },
-  {
-    id: "glass-dining-table",
-    name: "Crystal Glass Dining Table",
-    description: "Seats 6, Modern Elegance",
-    material: "Tempered Glass",
-    price: 3290,
-    image: "/images/modular-sectional.jpg",
-    badge: "Limited",
-    category: "tables",
-    subcategory: "dining-tables",
-    colors: [
-      { name: "Clear", hex: "#E8F4F8" },
-      { name: "Smoke", hex: "#6B7280" },
-    ],
-  },
-  // Beds
-  {
-    id: "upholstered-king-bed",
-    name: "Royal Upholstered King Bed",
-    description: "Tufted Headboard, Luxurious Comfort",
-    material: "Premium Velvet",
-    price: 5890,
-    image: "/images/verde-chair.jpg",
-    badge: "Bestseller",
-    category: "beds",
-    subcategory: "king-beds",
-    colors: [
-      { name: "Charcoal", hex: "#36454F" },
-      { name: "Cream", hex: "#F5F0E8" },
-      { name: "Navy", hex: "#1E3A5F" },
-    ],
-  },
-  {
-    id: "platform-queen-bed",
-    name: "Zen Platform Queen Bed",
-    description: "Low Profile, Japanese Inspired",
-    material: "Natural Walnut",
-    price: 3290,
-    image: "/images/terracotta-chair.jpg",
-    badge: "New",
-    category: "beds",
-    subcategory: "queen-beds",
-    colors: [
-      { name: "Walnut", hex: "#5D432C" },
-      { name: "Oak", hex: "#C4A86B" },
-    ],
-  },
-  {
-    id: "storage-bed",
-    name: "Haven Storage Bed",
-    description: "Built-in Drawers, Maximise Space",
-    material: "Engineered Wood",
-    price: 2790,
-    image: "/images/sage-lounge.jpg",
-    category: "beds",
-    subcategory: "storage-beds",
-    colors: [
-      { name: "White", hex: "#FFFFFF" },
-      { name: "Natural", hex: "#D4C4A8" },
-    ],
-  },
-  {
-    id: "canopy-bed",
-    name: "Aria Canopy Bed",
-    description: "Elegant Frame, Statement Piece",
-    material: "Black Metal",
-    price: 4190,
-    image: "/images/chaise-lounge.jpg",
-    badge: "Limited",
-    category: "beds",
-    subcategory: "canopy-beds",
-    colors: [
-      { name: "Black", hex: "#1A1A1A" },
-      { name: "Gold", hex: "#D4AF37" },
-    ],
-  },
-  {
-    id: "daybed",
-    name: "Sienna Daybed",
-    description: "Multi-functional, Guest Ready",
-    material: "Linen Fabric",
-    price: 1990,
-    badge: "Sale",
-    originalPrice: 2290,
-    image: "/images/loveseat.jpg",
-    category: "beds",
-    subcategory: "daybeds",
-    colors: [
-      { name: "Oat", hex: "#E8DFD0" },
-      { name: "Sage", hex: "#8B9A7D" },
-    ],
-  },
-  {
-    id: "wood-king-bed",
-    name: "Artisan Solid Wood King Bed",
-    description: "Handcrafted, Slatted Headboard",
-    material: "Natural Walnut",
-    price: 4890,
-    image: "/images/verde-chair.jpg",
-    badge: "Bestseller",
-    category: "beds",
-    subcategory: "king-beds",
-    colors: [
-      { name: "Walnut", hex: "#5D432C" },
-      { name: "Oak", hex: "#C4A86B" },
-    ],
-  },
-  {
-    id: "velvet-queen-bed",
-    name: "Luxe Velvet Queen Bed",
-    description: "Channel Tufted, Glamorous",
-    material: "Navy Velvet",
-    price: 3990,
-    image: "/images/terracotta-chair.jpg",
-    badge: "New",
-    category: "beds",
-    subcategory: "queen-beds",
-    colors: [
-      { name: "Navy", hex: "#1E3A5F" },
-      { name: "Blush", hex: "#E8B4B8" },
-      { name: "Emerald", hex: "#2E5847" },
-    ],
-  },
-  {
-    id: "metal-canopy-bed",
-    name: "Minimalist Canopy Frame",
-    description: "Modern Lines, Lightweight",
-    material: "Powder-Coated Metal",
-    price: 2290,
-    image: "/images/chaise-lounge.jpg",
-    category: "beds",
-    subcategory: "canopy-beds",
-    colors: [
-      { name: "Matte Black", hex: "#1A1A1A" },
-      { name: "White", hex: "#FFFFFF" },
-    ],
-  },
-  {
-    id: "ottoman-storage-bed",
-    name: "Lift-Top Storage Bed",
-    description: "Hydraulic Lift, Maximum Storage",
-    material: "Fabric Upholstery",
-    price: 3490,
-    image: "/images/sage-lounge.jpg",
-    badge: "Sale",
-    originalPrice: 3990,
-    category: "beds",
-    subcategory: "storage-beds",
-    colors: [
-      { name: "Charcoal", hex: "#36454F" },
-      { name: "Cream", hex: "#F5F0E8" },
-    ],
-  },
-  {
-    id: "linen-queen-bed",
-    name: "Coastal Linen Queen Bed",
-    description: "Relaxed Look, Removable Cover",
-    material: "Belgian Linen",
-    price: 2890,
-    image: "/images/loveseat.jpg",
-    category: "beds",
-    subcategory: "queen-beds",
-    colors: [
-      { name: "Natural", hex: "#D4C4A8" },
-      { name: "White", hex: "#FFFFFF" },
-    ],
-  },
-  // Storage
-  {
-    id: "modular-bookshelf",
-    name: "Modular Bookshelf System",
-    description: "Customizable, Expandable",
-    material: "Oak Veneer",
-    price: 2890,
-    image: "/images/ottoman.jpg",
-    badge: "Bestseller",
-    category: "storage",
-    subcategory: "bookcases",
-    colors: [
-      { name: "Natural Oak", hex: "#C4A86B" },
-      { name: "White", hex: "#FFFFFF" },
-    ],
-  },
-  {
-    id: "media-console",
-    name: "Streamline Media Console",
-    description: "Cable Management, Soft-close Drawers",
-    material: "Walnut Wood",
-    price: 2190,
-    image: "/images/accent-chair.jpg",
-    badge: "New",
-    category: "storage",
-    subcategory: "media-storage",
-    colors: [
-      { name: "Walnut", hex: "#5D432C" },
-      { name: "Black", hex: "#1A1A1A" },
-    ],
-  },
-  {
-    id: "wardrobe",
-    name: "Grand Wardrobe",
-    description: "Full-length Mirror, Ample Space",
-    material: "Solid Wood",
-    price: 4590,
-    image: "/images/lounge-set.jpg",
-    category: "storage",
-    subcategory: "wardrobes",
-    colors: [
-      { name: "White", hex: "#FFFFFF" },
-      { name: "Charcoal", hex: "#36454F" },
-    ],
-  },
-  {
-    id: "sideboard",
-    name: "Artisan Sideboard",
-    description: "Hand-crafted Details, Brass Hardware",
-    material: "Mango Wood",
-    price: 2490,
-    badge: "Limited",
-    image: "/images/desk-chair.jpg",
-    category: "storage",
-    subcategory: "sideboards",
-    colors: [
-      { name: "Natural", hex: "#D4C4A8" },
-      { name: "Dark Stain", hex: "#3D2B1F" },
-    ],
-  },
-  {
-    id: "dresser",
-    name: "Classic 6-Drawer Dresser",
-    description: "Timeless Design, Spacious Drawers",
-    material: "Solid Maple",
-    price: 1890,
-    badge: "Sale",
-    originalPrice: 2190,
-    image: "/images/dining-chair.jpg",
-    category: "storage",
-    subcategory: "dressers",
-    colors: [
-      { name: "White", hex: "#FFFFFF" },
-      { name: "Espresso", hex: "#3C2415" },
-    ],
-  },
-  // Outdoor
-  {
-    id: "outdoor-sofa-set",
-    name: "Resort Outdoor Sofa Set",
-    description: "Weather-resistant, 5-piece Set",
-    material: "Aluminum & Sunbrella",
-    price: 6890,
-    image: "/images/bar-stool.jpg",
-    badge: "Bestseller",
-    category: "outdoor",
-    subcategory: "outdoor-sofas",
-    colors: [
-      { name: "Charcoal", hex: "#36454F" },
-      { name: "White", hex: "#FFFFFF" },
-    ],
-  },
-  {
-    id: "outdoor-dining-set",
-    name: "Al Fresco Dining Set",
-    description: "Seats 6, Teak Construction",
-    material: "Natural Teak",
-    price: 4290,
-    image: "/images/cloud-sofa.jpg",
-    badge: "New",
-    category: "outdoor",
-    subcategory: "outdoor-dining",
-    colors: [
-      { name: "Natural Teak", hex: "#BA8759" },
-      { name: "Weathered Gray", hex: "#9CA3AF" },
-    ],
-  },
-  {
-    id: "lounge-chair-outdoor",
-    name: "Poolside Lounge Chair",
-    description: "Adjustable, Quick-dry Cushions",
-    material: "Rope & Aluminum",
-    price: 1290,
-    image: "/images/collection-cloud.jpg",
-    category: "outdoor",
-    subcategory: "outdoor-lounge",
-    colors: [
-      { name: "Sand", hex: "#C2B280" },
-      { name: "Ocean", hex: "#006994" },
-    ],
-  },
-  {
-    id: "outdoor-table",
-    name: "Garden Bistro Table",
-    description: "Foldable, Compact Design",
-    material: "Powder-coated Steel",
-    price: 590,
-    image: "/images/material-pistachio.jpg",
-    category: "outdoor",
-    subcategory: "outdoor-dining",
-    colors: [
-      { name: "Forest Green", hex: "#228B22" },
-      { name: "Navy", hex: "#1E3A5F" },
-      { name: "White", hex: "#FFFFFF" },
-    ],
-  },
-  {
-    id: "hammock",
-    name: "Bohemian Hammock",
-    description: "Hand-woven, Includes Stand",
-    material: "Natural Cotton",
-    price: 890,
-    badge: "Sale",
-    originalPrice: 1090,
-    image: "/images/hero-living-room.jpg",
-    category: "outdoor",
-    subcategory: "outdoor-lounge",
-    colors: [
-      { name: "Natural", hex: "#F5F0E8" },
-      { name: "Terracotta", hex: "#C87941" },
-    ],
-  },
-  // Accessories
-  {
-    id: "throw-blanket",
-    name: "Alpaca Throw Blanket",
-    description: "Ultra-soft, Handmade in Peru",
-    material: "100% Alpaca Wool",
-    price: 390,
-    image: "/images/nav-collection.jpg",
-    badge: "Bestseller",
-    category: "accessories",
-    subcategory: "throws",
-    colors: [
-      { name: "Cream", hex: "#F5F0E8" },
-      { name: "Terracotta", hex: "#C87941" },
-      { name: "Sage", hex: "#8B9A7D" },
-    ],
-  },
-  {
-    id: "decorative-pillows",
-    name: "Linen Pillow Set",
-    description: "Set of 2, Removable Covers",
-    material: "Belgian Linen",
-    price: 190,
-    image: "/images/collection-artistic.jpg",
-    badge: "New",
-    category: "accessories",
-    subcategory: "pillows",
-    colors: [
-      { name: "Oat", hex: "#E8DFD0" },
-      { name: "Charcoal", hex: "#36454F" },
-      { name: "Blush", hex: "#E8B4B8" },
-    ],
-  },
-  {
-    id: "floor-lamp",
-    name: "Arc Floor Lamp",
-    description: "Adjustable Height, Dimmable",
-    material: "Brass & Marble",
-    price: 790,
-    image: "/images/collection-modern.jpg",
-    category: "accessories",
-    subcategory: "lighting",
-    colors: [
-      { name: "Brass", hex: "#B5A642" },
-      { name: "Black", hex: "#1A1A1A" },
-    ],
-  },
-  {
-    id: "area-rug",
-    name: "Handwoven Area Rug",
-    description: "8x10, Natural Fibers",
-    material: "Jute & Wool Blend",
-    price: 1290,
-    badge: "Limited",
-    image: "/images/collection-modular.jpg",
-    category: "accessories",
-    subcategory: "rugs",
-    colors: [
-      { name: "Natural", hex: "#D4C4A8" },
-      { name: "Charcoal", hex: "#36454F" },
-    ],
-  },
-  {
-    id: "vase-set",
-    name: "Ceramic Vase Collection",
-    description: "Set of 3, Artisan Made",
-    material: "Glazed Ceramic",
-    price: 290,
-    badge: "Sale",
-    originalPrice: 350,
-    image: "/images/collection-cloud.jpg",
-    category: "accessories",
-    subcategory: "decor",
-    colors: [
-      { name: "Terracotta", hex: "#C87941" },
-      { name: "White", hex: "#FFFFFF" },
-      { name: "Sage", hex: "#8B9A7D" },
-    ],
-  },
-  {
-    id: "wall-mirror",
-    name: "Sunburst Wall Mirror",
-    description: "Statement Piece, 36\" Diameter",
-    material: "Rattan & Glass",
-    price: 490,
-    image: "/images/hero-living-room.jpg",
-    category: "accessories",
-    subcategory: "mirrors",
-    colors: [
-      { name: "Natural Rattan", hex: "#C4A86B" },
-      { name: "Black", hex: "#1A1A1A" },
-    ],
-  },
+    "id": "verde-chair",
+    "name": "Verde Modular Chair",
+    "description": "Modular, Low-Profile",
+    "material": "Velvet",
+    "price": 4890,
+    "image": "/images/verde-chair.jpg",
+    "badge": "Bestseller",
+    "category": "chairs",
+    "subcategory": "lounge-chairs",
+    "colors": [
+      {
+        "name": "Sage",
+        "hex": "#8B9A7D"
+      },
+      {
+        "name": "Terracotta",
+        "hex": "#C87941"
+      }
+    ]
+  }
 ]
 
 export const categoryFilters: Record<string, {

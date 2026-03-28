@@ -1,4 +1,6 @@
 'use client'
+// nUpW0VPAq956oxW79p7WkD7O
+// rzp_test_SVU6TXsRrO263h
 
 import { createClient } from '@/lib/supabase/client'
 import { Button } from '@/components/ui/button'
@@ -24,6 +26,7 @@ export default function LoginPage() {
     setError(null)
 
     try {
+      if (!supabase) throw new Error("Supabase client is null")
       const { error } = await supabase.auth.signInWithPassword({
         email,
         password,
@@ -44,6 +47,7 @@ export default function LoginPage() {
     setError(null)
 
     try {
+      if (!supabase) return
       const { error } = await supabase.auth.signInWithOAuth({
         provider: 'google',
         options: {
@@ -63,8 +67,8 @@ export default function LoginPage() {
       <div className="flex-1 flex flex-col justify-center px-8 sm:px-16 lg:px-24 py-12">
         <div className="max-w-md w-full mx-auto">
           {/* Back to home */}
-          <Link 
-            href="/" 
+          <Link
+            href="/"
             className="inline-flex items-center gap-2 text-sm text-charcoal/60 hover:text-charcoal transition-colors mb-12"
           >
             <ArrowLeft className="h-4 w-4" />
@@ -172,9 +176,9 @@ export default function LoginPage() {
               </div>
             )}
 
-            <Button 
-              type="submit" 
-              className="w-full h-12 rounded-full bg-charcoal hover:bg-charcoal/90 text-cream font-medium" 
+            <Button
+              type="submit"
+              className="w-full h-12 rounded-full bg-charcoal hover:bg-charcoal/90 text-cream font-medium"
               disabled={isLoading}
             >
               {isLoading ? (
@@ -199,7 +203,7 @@ export default function LoginPage() {
 
       {/* Right side - Image */}
       <div className="hidden lg:block lg:w-1/2 relative">
-        <div 
+        <div
           className="absolute inset-0 bg-cover bg-center"
           style={{ backgroundImage: 'url(/images/hero-living-room.jpg)' }}
         />

@@ -34,8 +34,8 @@ export function FeaturedProducts() {
               Featured <span className="italic">Collection</span>
             </h2>
             <p className="text-muted-foreground mt-5 text-base sm:text-lg leading-relaxed">
-              Discover our most beloved pieces, each crafted with meticulous attention to
-              detail and timeless design principles.
+              Explore our signature selections, each shaped with precision,
+              purpose, and a timeless aesthetic.
             </p>
           </div>
           

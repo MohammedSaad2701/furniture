@@ -28,9 +28,9 @@ export function ProductCard({
   const [isHovered, setIsHovered] = useState(false)
 
   const formatPrice = (price: number) => {
-    return new Intl.NumberFormat("de-DE", {
+    return new Intl.NumberFormat("en-IN", {
       style: "currency",
-      currency: "EUR",
+      currency: "INR",
       minimumFractionDigits: 0,
     }).format(price)
   }

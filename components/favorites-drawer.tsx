@@ -90,8 +90,8 @@ export function FavoritesDrawer() {
                     <p className="text-sm text-charcoal/60 capitalize mt-0.5">
                       {item.category}
                     </p>
-                    <p className="font-medium text-charcoal mt-1">
-                      ${item.price.toLocaleString()}
+                    <p className="font-medium text-sm">
+                      ₹{item.price.toLocaleString()}
                     </p>
                     <div className="flex items-center gap-2 mt-2">
                       <button

@@ -29,11 +29,10 @@ export function NewsletterSection() {
 
       <div className="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative">
         <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl text-balance">
-          Stay ahead of <span className="italic text-charcoal/70">quiet luxury.</span>
+          Embrace the essence of <span className="italic text-charcoal/70">understated elegance.</span>
         </h2>
         <p className="text-muted-foreground mt-5 text-base sm:text-lg max-w-md mx-auto">
-          Be the first to discover new collections, design insights, and exclusive access
-          to limited pieces.
+          Be the first to experience new releases, design stories, and exclusive limited editions.
         </p>
 
         {isSubmitted ? (

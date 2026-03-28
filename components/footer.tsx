@@ -36,8 +36,8 @@ export function Footer() {
               FORMA
             </Link>
             <p className="text-muted-foreground text-sm mt-4 max-w-xs">
-              Architected in Belgium, built to last. We create timeless furniture pieces
-              in solid oak, steel, and linen for spaces that breathe.
+              Imagined in India, crafted for longevity. We shape enduring furniture in
+              oak, metal, and natural fabrics — designed for spaces that inspire.
             </p>
             <div className="flex items-center gap-4 mt-6">
               <a

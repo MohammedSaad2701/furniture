@@ -17,6 +17,7 @@ function ProductCard({ product }: { product: Product }) {
       id: product.id,
       name: product.name,
       price: product.price,
+      material: product.material,
       image: product.image,
     })
     setIsAdded(true)
@@ -68,27 +69,15 @@ function ProductCard({ product }: { product: Product }) {
         </h3>
         <p className="text-sm text-charcoal/60 mt-0.5">{product.description}</p>
         
-        <div className="flex items-center gap-1.5 mt-3">
-          {product.colors.slice(0, 4).map((color) => (
-            <button
-              key={color.name}
-              className="w-6 h-6 rounded border border-charcoal/10 hover:scale-110 transition-transform"
-              style={{ backgroundColor: color.hex }}
-              title={color.name}
-            />
-          ))}
-          {product.colors.length > 4 && (
-            <span className="text-xs text-charcoal/50 ml-1">+{product.colors.length - 4}</span>
-          )}
-        </div>
+
 
         <div className="flex items-center gap-2 mt-3">
           <span className={cn("font-medium", product.originalPrice ? "text-terracotta" : "text-charcoal")}>
-            ${product.price.toLocaleString()}
+            ₹{product.price.toLocaleString()}
           </span>
           {product.originalPrice && (
             <span className="text-sm text-charcoal/40 line-through">
-              ${product.originalPrice.toLocaleString()}
+              ₹{product.originalPrice.toLocaleString()}
             </span>
           )}
         </div>

@@ -6,24 +6,24 @@ import { cn } from "@/lib/utils"
 
 const materials = [
   {
-    id: "pistachio",
-    name: "Pistachio",
+    id: "verdant",
+    name: "Verdant",
     description:
-      "Every piece begins with the finest materials, carefully selected for their beauty, durability, and sustainable origins. Our craftspeople honor traditional techniques while embracing modern precision.",
+      "Each creation starts with carefully sourced materials, chosen for their elegance, strength, and sustainable roots. Our artisans blend age-old craftsmanship with modern refinement.",
     image: "/images/material-pistachio.jpg",
   },
   {
-    id: "lunar",
-    name: "Lunar",
+    id: "celeste",
+    name: "Celeste",
     description:
-      "Our Lunar collection features soft, ethereal tones inspired by moonlit landscapes. Each fabric is woven with precision to create a gentle, inviting atmosphere in any space.",
+      "The Celeste range embraces airy, luminous hues inspired by twilight skies. Soft textures and delicate weaves bring calm and serenity into every corner.",
     image: "/images/collection-cloud.jpg",
   },
   {
-    id: "martian",
-    name: "Martian",
+    id: "terra",
+    name: "Terra",
     description:
-      "Bold terracotta and rust tones define our Martian palette. These warm, earthy hues bring depth and character, creating statement pieces that anchor any room.",
+      "Rich clay and ember tones define the Terra palette. These grounded shades add warmth, personality, and a striking presence to any interior.",
     image: "/images/terracotta-chair.jpg",
   },
 ]

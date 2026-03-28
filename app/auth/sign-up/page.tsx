@@ -36,6 +36,7 @@ export default function SignUpPage() {
     setError(null)
 
     try {
+      if (!supabase) throw new Error("Supabase client is null")
       const { error } = await supabase.auth.signUp({
         email,
         password,
@@ -58,6 +59,7 @@ export default function SignUpPage() {
     setError(null)
 
     try {
+      if (!supabase) return
       const { error } = await supabase.auth.signInWithOAuth({
         provider: 'google',
         options: {

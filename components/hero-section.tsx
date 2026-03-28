@@ -19,14 +19,14 @@ export function HeroSection() {
       {/* Content */}
       <div className="relative z-10 text-center px-4 max-w-5xl mx-auto pt-20">
         <p className="text-cream/70 text-sm tracking-[0.3em] uppercase mb-6 animate-in fade-in-0 slide-in-from-bottom-4 duration-700">
-          Designed in Belgium
+          Crafted in India
         </p>
         <h1 className="font-serif text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl text-cream leading-[1.1] animate-in fade-in-0 slide-in-from-bottom-8 duration-1000">
           Design furniture for{" "}
-          <span className="italic block sm:inline text-cream/90">spaces that breathe.</span>
+          <span className="italic block sm:inline text-cream/90">spaces that flow with life.</span>
         </h1>
         <p className="mt-8 text-cream/80 text-base sm:text-lg max-w-xl mx-auto leading-relaxed animate-in fade-in-0 slide-in-from-bottom-8 duration-1000 delay-200">
-          Crafted to endure — timeless pieces for modern living.
+          Built to last — enduring creations for contemporary homes.
         </p>
         
         {/* CTA Button */}

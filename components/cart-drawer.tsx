@@ -1,18 +1,67 @@
 "use client"
 
 import Image from "next/image"
-import { X, Minus, Plus, ShoppingBag, ArrowRight } from "lucide-react"
+import { X, Minus, Plus, ShoppingBag, ArrowRight, Loader2 } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { useCart } from "@/lib/cart-context"
 import { cn } from "@/lib/utils"
+import { useState } from "react"
+import { loadRazorpayScript, openRazorpayModal } from "@/lib/razorpay"
 
 export function CartDrawer() {
   const { items, removeItem, updateQuantity, total, isOpen, setIsOpen } = useCart()
+  const [isProcessing, setIsProcessing] = useState(false)
+
+  const handleCheckout = async () => {
+    if (items.length === 0) return
+    setIsProcessing(true)
+
+    try {
+      // 1. Load Razorpay script
+      const scriptLoaded = await loadRazorpayScript()
+      if (!scriptLoaded) {
+        throw new Error("Failed to load Razorpay SDK. Please check your internet connection.")
+      }
+
+      // 2. Create order on the server
+      const response = await fetch("/api/razorpay-order", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ amount: total }),
+      })
+
+      const orderData = await response.json()
+
+      if (!response.ok) {
+        throw new Error(orderData.error || "Failed to create order")
+      }
+
+      // 3. Open Razorpay modal
+      openRazorpayModal({
+        amount: orderData.amount,
+        currency: orderData.currency,
+        orderId: orderData.id,
+        onSuccess: (response: any) => {
+          alert(`Payment Successful! Payment ID: ${response.razorpay_payment_id}`)
+          setIsOpen(false)
+        },
+        onCancel: () => {
+          setIsProcessing(false)
+        }
+      })
+    } catch (error: any) {
+      console.error("Checkout error:", error)
+      alert(error.message || "An error occurred during checkout")
+      setIsProcessing(false)
+    }
+  }
 
   const formatPrice = (price: number) => {
-    return new Intl.NumberFormat("de-DE", {
+    return new Intl.NumberFormat("en-IN", {
       style: "currency",
-      currency: "EUR",
+      currency: "INR",
       minimumFractionDigits: 0,
     }).format(price)
   }
@@ -142,11 +191,24 @@ export function CartDrawer() {
               <span className="font-serif text-2xl">{formatPrice(total)}</span>
             </div>
             <p className="text-xs text-muted-foreground mb-5">
-              Shipping and taxes calculated at checkout
+              Secure payments powered by Razorpay
             </p>
-            <button className="w-full bg-charcoal text-cream py-4 rounded-full font-medium flex items-center justify-center gap-2 hover:bg-charcoal/90 transition-colors group">
-              Proceed to Checkout
-              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+            <button 
+              className="w-full bg-charcoal text-cream py-4 rounded-full font-medium flex items-center justify-center gap-2 hover:bg-charcoal/90 disabled:opacity-50 transition-colors group"
+              onClick={handleCheckout}
+              disabled={isProcessing}
+            >
+              {isProcessing ? (
+                <>
+                  <Loader2 className="h-4 w-4 animate-spin" />
+                  Processing...
+                </>
+              ) : (
+                <>
+                  Proceed to Checkout
+                  <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                </>
+              )}
             </button>
             <button 
               className="w-full text-center text-sm text-muted-foreground mt-3 hover:text-foreground transition-colors"
@@ -160,3 +222,5 @@ export function CartDrawer() {
     </>
   )
 }
+
+

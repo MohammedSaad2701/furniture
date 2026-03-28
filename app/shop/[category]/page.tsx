@@ -46,7 +46,7 @@ function ProductCard({ product }: { product: Product }) {
   const { addItem } = useCart()
   const { isFavorite, toggleFavorite } = useFavorites()
   const [isAdded, setIsAdded] = useState(false)
-  const [selectedColor, setSelectedColor] = useState(product.colors[0])
+  // color state removed
   const isProductFavorite = isFavorite(product.id)
 
   const handleToggleFavorite = (e: React.MouseEvent) => {
@@ -62,10 +62,11 @@ function ProductCard({ product }: { product: Product }) {
 
   const handleAddToCart = () => {
     addItem({
-      id: `${product.id}-${selectedColor.name.toLowerCase().replace(/\s+/g, '-')}`,
-      name: `${product.name} - ${selectedColor.name}`,
+      id: product.id,
+      name: product.name,
       price: product.price,
       image: product.image,
+      material: product.material,
     })
     setIsAdded(true)
     setTimeout(() => setIsAdded(false), 1500)
@@ -137,31 +138,7 @@ function ProductCard({ product }: { product: Product }) {
         </h3>
         <p className="text-sm text-charcoal/60 mt-0.5">{product.description}</p>
         
-        {/* Color Swatches - Now Interactive */}
-        <div className="flex items-center gap-1.5 mt-3">
-          {product.colors.slice(0, 4).map((color) => (
-            <button
-              key={color.name}
-              onClick={() => setSelectedColor(color)}
-              className={cn(
-                "w-6 h-6 rounded transition-all",
-                selectedColor.name === color.name 
-                  ? "ring-2 ring-charcoal ring-offset-1 scale-110" 
-                  : "border border-charcoal/10 hover:scale-110"
-              )}
-              style={{ backgroundColor: color.hex }}
-              title={color.name}
-            />
-          ))}
-          {product.colors.length > 4 && (
-            <span className="text-xs text-charcoal/50 ml-1">
-              +{product.colors.length - 4}
-            </span>
-          )}
-        </div>
-        
-        {/* Selected Color Name */}
-        <p className="text-xs text-charcoal/60 mt-1.5">{selectedColor.name}</p>
+        {/* Colors removed per request */}
 
         {/* Size info */}
         {product.sizes && (
@@ -174,11 +151,11 @@ function ProductCard({ product }: { product: Product }) {
             "font-medium",
             product.originalPrice ? "text-terracotta" : "text-charcoal"
           )}>
-            ${product.price.toLocaleString()}
+            ₹{product.price.toLocaleString()}
           </span>
           {product.originalPrice && (
             <span className="text-sm text-charcoal/40 line-through">
-              ${product.originalPrice.toLocaleString()}
+              ₹{product.originalPrice.toLocaleString()}
             </span>
           )}
         </div>
@@ -235,6 +212,12 @@ function Checkbox({
 }) {
   return (
     <label className="flex items-center gap-3 cursor-pointer group">
+      <input 
+        type="checkbox" 
+        className="sr-only" 
+        checked={checked} 
+        onChange={onChange} 
+      />
       <div className={cn(
         "w-5 h-5 rounded border-2 flex items-center justify-center transition-all",
         checked 
@@ -259,6 +242,9 @@ export default function CategoryPage() {
   
   const [selectedSubcategories, setSelectedSubcategories] = useState<string[]>([])
   const [selectedMaterials, setSelectedMaterials] = useState<string[]>([])
+  const [selectedColors, setSelectedColors] = useState<string[]>([])
+  const [selectedPrices, setSelectedPrices] = useState<string[]>([])
+  const [selectedFeatures, setSelectedFeatures] = useState<string[]>([])
   const [sortBy, setSortBy] = useState("featured")
   const [showMobileFilters, setShowMobileFilters] = useState(false)
 
@@ -280,7 +266,7 @@ export default function CategoryPage() {
         const materialLower = p.material.toLowerCase()
         return selectedMaterials.some(filterId => {
           // Get the filter label from the config
-          const filterDef = filterConfig.materials.find(mat => mat.id === filterId)
+          const filterDef = filterConfig.materials.find((mat: any) => mat.id === filterId)
           const filterLabel = filterDef?.label.toLowerCase() || filterId.toLowerCase()
           
           // Check multiple matching strategies:
@@ -294,6 +280,25 @@ export default function CategoryPage() {
       })
     }
 
+    if (selectedColors.length > 0) {
+      result = result.filter(p => p.colors.some(c => selectedColors.includes(c.name)))
+    }
+
+    if (selectedPrices.length > 0) {
+      result = result.filter(p => {
+        return selectedPrices.some(range => {
+          if (range === "under-1000") return p.price < 1000
+          if (range === "1000-2000") return p.price >= 1000 && p.price <= 2000
+          if (range === "over-2000") return p.price > 2000
+          return false
+        })
+      })
+    }
+
+    if (selectedFeatures.length > 0) {
+      result = result.filter(p => p.badge && selectedFeatures.includes(p.badge))
+    }
+
     // Sort
     if (sortBy === "price-low") {
       result = [...result].sort((a, b) => a.price - b.price)
@@ -304,7 +309,7 @@ export default function CategoryPage() {
     }
 
     return result
-  }, [category, selectedSubcategories, selectedMaterials, sortBy])
+  }, [category, selectedSubcategories, selectedMaterials, selectedColors, selectedPrices, selectedFeatures, sortBy])
 
   // Get product counts for subcategories
   const getSubcategoryCount = (subcatId: string) => {
@@ -314,7 +319,7 @@ export default function CategoryPage() {
 
   // Get product counts for materials
   const getMaterialCount = (materialId: string) => {
-    const filterDef = filterConfig.materials.find(mat => mat.id === materialId)
+    const filterDef = filterConfig.materials.find((mat: any) => mat.id === materialId)
     const filterLabel = filterDef?.label.toLowerCase() || materialId.toLowerCase()
     
     return products.filter(p => {
@@ -324,6 +329,24 @@ export default function CategoryPage() {
              materialLower.includes(filterLabel) ||
              materialId.toLowerCase().split('-').some(word => materialLower.includes(word))
     }).length
+  }
+
+  const getColorCount = (colorName: string) => {
+    return products.filter(p => p.category === category && p.colors.some(c => c.name === colorName)).length
+  }
+
+  const getPriceCount = (range: string) => {
+    return products.filter(p => {
+      if (p.category !== category) return false
+      if (range === "under-1000") return p.price < 1000
+      if (range === "1000-2000") return p.price >= 1000 && p.price <= 2000
+      if (range === "over-2000") return p.price > 2000
+      return false
+    }).length
+  }
+
+  const getFeatureCount = (feature: string) => {
+    return products.filter(p => p.category === category && p.badge === feature).length
   }
 
   const toggleSubcategory = (id: string) => {
@@ -346,19 +369,42 @@ export default function CategoryPage() {
     )
   }
 
+  const toggleColor = (name: string) => {
+    setSelectedColors(prev => prev.includes(name) ? prev.filter(c => c !== name) : [...prev, name])
+  }
+
+  const togglePrice = (range: string) => {
+    setSelectedPrices(prev => prev.includes(range) ? prev.filter(r => r !== range) : [...prev, range])
+  }
+
+  const toggleFeature = (feature: string) => {
+    setSelectedFeatures(prev => prev.includes(feature) ? prev.filter(f => f !== feature) : [...prev, feature])
+  }
+
   const clearFilters = () => {
     setSelectedSubcategories([])
     setSelectedMaterials([])
+    setSelectedColors([])
+    setSelectedPrices([])
+    setSelectedFeatures([])
   }
 
-  const activeFilterCount = selectedSubcategories.length + selectedMaterials.length
+  const activeFilterCount = selectedSubcategories.length + selectedMaterials.length + selectedColors.length + selectedPrices.length + selectedFeatures.length
+
+  // Get unique colors for this category
+  const availableColors = useMemo(() => {
+    const categoryProducts = products.filter((p) => p.category === category)
+    const colorMap = new Map<string, string>()
+    categoryProducts.forEach(p => p.colors.forEach(c => colorMap.set(c.name, c.hex)))
+    return Array.from(colorMap.entries()).map(([name, hex]) => ({ name, hex }))
+  }, [category])
 
   const FilterSidebar = () => (
     <>
       {/* Category Filter */}
       {filterConfig.subcategories.length > 1 && (
         <FilterSection title="Category">
-          {filterConfig.subcategories.map((subcat) => {
+          {filterConfig.subcategories.map((subcat: any) => {
             const count = getSubcategoryCount(subcat.id)
             // Show "All" option always, but only show subcategories with products
             if (subcat.id !== "all" && count === 0) return null
@@ -378,7 +424,7 @@ export default function CategoryPage() {
       {/* Material Filter */}
       {filterConfig.materials.length > 0 && (
         <FilterSection title="Material">
-          {filterConfig.materials.map((material) => {
+          {filterConfig.materials.map((material: any) => {
             const count = getMaterialCount(material.id)
             // Only show materials that have products
             if (count === 0) return null
@@ -394,6 +440,78 @@ export default function CategoryPage() {
           })}
         </FilterSection>
       )}
+
+      {/* Price Filter */}
+      <FilterSection title="Price">
+        {[
+          { id: "under-1000", label: "Under ₹1,000" },
+          { id: "1000-2000", label: "₹1,000 - ₹2,000" },
+          { id: "over-2000", label: "Over ₹2,000" }
+        ].map(range => {
+          const count = getPriceCount(range.id)
+          if (count === 0) return null
+          return (
+            <Checkbox
+              key={range.id}
+              label={range.label}
+              checked={selectedPrices.includes(range.id)}
+              onChange={() => togglePrice(range.id)}
+              count={count}
+            />
+          )
+        })}
+      </FilterSection>
+
+      {/* Color Filter */}
+      {availableColors.length > 0 && (
+        <FilterSection title="Color">
+          <div className="flex flex-wrap gap-2">
+            {availableColors.map((color) => {
+              const count = getColorCount(color.name)
+              if (count === 0) return null
+              const isSelected = selectedColors.includes(color.name)
+              return (
+                <button
+                  key={color.name}
+                  onClick={() => toggleColor(color.name)}
+                  className={cn(
+                    "w-8 h-8 rounded-full border-2 transition-all group relative flex items-center justify-center cursor-pointer",
+                    isSelected 
+                      ? "border-charcoal scale-110" 
+                      : "border-transparent ring-1 ring-charcoal/20 hover:scale-110"
+                  )}
+                  style={{ backgroundColor: color.hex }}
+                  title={`${color.name} (${count})`}
+                >
+                  {isSelected && (
+                    <Check className={cn(
+                      "h-4 w-4", 
+                      ['White', 'Cream', 'Ivory', 'Natural', 'Sand', 'Clear', 'White Marble', 'Natural Oak', 'Oak', 'White Oak'].includes(color.name) ? "text-charcoal" : "text-white"
+                    )} />
+                  )}
+                </button>
+              )
+            })}
+          </div>
+        </FilterSection>
+      )}
+
+      {/* Features Filter */}
+      <FilterSection title="Features">
+        {["New", "Bestseller", "Sale", "Limited"].map(feature => {
+          const count = getFeatureCount(feature)
+          if (count === 0) return null
+          return (
+            <Checkbox
+              key={feature}
+              label={feature === "Sale" ? "On Sale" : feature}
+              checked={selectedFeatures.includes(feature)}
+              onChange={() => toggleFeature(feature)}
+              count={count}
+            />
+          )
+        })}
+      </FilterSection>
     </>
   )
 
@@ -474,20 +592,24 @@ export default function CategoryPage() {
                     : "No products in this collection yet."}
                 </p>
                 {activeFilterCount > 0 && (
-                  <button
-                    onClick={clearFilters}
-                    className="mt-4 text-terracotta hover:text-terracotta/80 transition-colors"
-                  >
-                    Clear filters
-                  </button>
+                  <div className="mt-4">
+                    <button
+                      onClick={clearFilters}
+                      className="text-terracotta hover:text-terracotta/80 transition-colors underline"
+                    >
+                      Clear all filters
+                    </button>
+                  </div>
                 )}
-                <Link
-                  href="/shop/sofas"
-                  className="mt-8 inline-flex items-center gap-2 px-6 py-3 bg-charcoal text-cream rounded-full hover:bg-charcoal/90 transition-colors"
-                >
-                  <ArrowLeft className="h-4 w-4" />
-                  Browse featured pieces
-                </Link>
+                <div className="mt-8">
+                  <Link
+                    href="/shop/sofas"
+                    className="inline-flex items-center gap-2 px-6 py-3 bg-charcoal text-cream rounded-full hover:bg-charcoal/90 transition-colors"
+                  >
+                    <ArrowLeft className="h-4 w-4" />
+                    Browse featured pieces
+                  </Link>
+                </div>
               </div>
             ) : (
               <div className="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 lg:gap-8">
