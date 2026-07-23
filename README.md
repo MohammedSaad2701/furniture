@@ -1,4 +1,4 @@
-# Furniture — Next.js Storefront
+# Furniture - Next.js Storefront
 
 A TypeScript Next.js storefront with product listings, cart UI, Razorpay checkout integration, and Supabase for authentication and data.
 
