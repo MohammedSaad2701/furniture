@@ -78,10 +78,3 @@ Key files:
 
 ## Contributing
 - Fork the repo, create a feature branch, add changes and tests, then open a PR with a description of changes and env keys required.
-
-## Contact
-For questions about this repository, open an issue or contact the maintainer in the repo metadata.
-
----
-
-Would you like me to expand any section (badges, scripts, examples, or CI config)?
