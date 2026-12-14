@@ -1,0 +1,907 @@
+[
+  {
+    "id": "modern-wood-bed",
+    "name": "Platform Oak Bed",
+    "category": "beds",
+    "subcategory": "Platform beds",
+    "material": "Oak",
+    "price": 28990,
+    "colors": [
+      {
+        "name": "Oak",
+        "hex": "#C6A476"
+      },
+      {
+        "name": "Walnut",
+        "hex": "#694632"
+      }
+    ],
+    "sizes": [
+      "Queen · 152 × 203 cm"
+    ],
+    "features": [
+      "Solid wood",
+      "Low profile"
+    ],
+    "description": "Oak · Queen · 152 × 203 cm",
+    "image": "/images/modern_bed.png",
+    "badge": "New"
+  },
+  {
+    "id": "outdoor-patio-set",
+    "name": "Rattan Patio Set",
+    "category": "outdoor",
+    "subcategory": "Lounge sets",
+    "material": "Rattan",
+    "price": 32990,
+    "colors": [
+      {
+        "name": "Grey",
+        "hex": "#898A89"
+      },
+      {
+        "name": "Cream",
+        "hex": "#E8DFCB"
+      }
+    ],
+    "sizes": [
+      "3 pieces"
+    ],
+    "features": [
+      "Weather resistant",
+      "Removable cushions"
+    ],
+    "description": "Rattan · 3 pieces",
+    "image": "/images/outdoor_patio_set.png",
+    "badge": "Bestseller"
+  },
+  {
+    "id": "3-seater-sofa",
+    "name": "Dawson 3 Seater Sofa",
+    "category": "sofas",
+    "subcategory": "Three-seaters",
+    "material": "Fabric",
+    "price": 34990,
+    "colors": [
+      {
+        "name": "Grey",
+        "hex": "#898A89"
+      },
+      {
+        "name": "Cream",
+        "hex": "#E8DFCB"
+      }
+    ],
+    "sizes": [
+      "3 seats · 212 cm"
+    ],
+    "features": [
+      "Washable covers",
+      "Feather filling"
+    ],
+    "description": "Fabric · 3 seats · 212 cm",
+    "image": "/images/3-seater-sofa.jpg",
+    "badge": "Sale",
+    "originalPrice": 42990
+  },
+  {
+    "id": "accent-chair",
+    "name": "Bordeaux Accent Chair",
+    "category": "chairs",
+    "subcategory": "Accent chairs",
+    "material": "Velvet",
+    "price": 14990,
+    "colors": [
+      {
+        "name": "Burgundy",
+        "hex": "#75333B"
+      },
+      {
+        "name": "Emerald",
+        "hex": "#27604B"
+      }
+    ],
+    "sizes": [
+      "76 cm wide"
+    ],
+    "features": [
+      "Curved back",
+      "Padded seat"
+    ],
+    "description": "Velvet · 76 cm wide",
+    "image": "/images/accent-chair.jpg",
+    "badge": "New"
+  },
+  {
+    "id": "bar-stool",
+    "name": "Milano Bar Stool",
+    "category": "chairs",
+    "subcategory": "Bar stools",
+    "material": "Leather",
+    "price": 7490,
+    "colors": [
+      {
+        "name": "Black",
+        "hex": "#282729"
+      },
+      {
+        "name": "Terracotta",
+        "hex": "#AF5437"
+      }
+    ],
+    "sizes": [
+      "65 cm seat height"
+    ],
+    "features": [
+      "Swivel base",
+      "Footrest"
+    ],
+    "description": "Leather · 65 cm seat height",
+    "image": "/images/bar-stool.jpg",
+    "badge": "Bestseller"
+  },
+  {
+    "id": "chaise-lounge",
+    "name": "Meridian Chaise Lounge",
+    "category": "sofas",
+    "subcategory": "Chaise lounges",
+    "material": "Velvet",
+    "price": 24990,
+    "colors": [
+      {
+        "name": "Sand",
+        "hex": "#CDBBA5"
+      },
+      {
+        "name": "Sage",
+        "hex": "#91A087"
+      }
+    ],
+    "sizes": [
+      "165 cm long"
+    ],
+    "features": [
+      "Deep seat",
+      "Removable cushions"
+    ],
+    "description": "Velvet · 165 cm long",
+    "image": "/images/chaise-lounge.jpg"
+  },
+  {
+    "id": "cloud-sofa",
+    "name": "Cloud Sofa",
+    "category": "sofas",
+    "subcategory": "Three-seaters",
+    "material": "Bouclé",
+    "price": 64990,
+    "colors": [
+      {
+        "name": "Cream",
+        "hex": "#E8DFCB"
+      },
+      {
+        "name": "Charcoal",
+        "hex": "#454545"
+      }
+    ],
+    "sizes": [
+      "3 seats · 235 cm"
+    ],
+    "features": [
+      "Deep seat",
+      "Low profile"
+    ],
+    "description": "Bouclé · 3 seats · 235 cm",
+    "image": "/images/cloud-sofa.jpg",
+    "badge": "Limited"
+  },
+  {
+    "id": "dune-dining",
+    "name": "Dune Dining Table",
+    "category": "tables",
+    "subcategory": "Dining tables",
+    "material": "Oak",
+    "price": 39990,
+    "colors": [
+      {
+        "name": "Oak",
+        "hex": "#C6A476"
+      },
+      {
+        "name": "Walnut",
+        "hex": "#694632"
+      }
+    ],
+    "sizes": [
+      "6 seats · 180 × 90 cm"
+    ],
+    "features": [
+      "Solid wood",
+      "Seats six"
+    ],
+    "description": "Oak · 6 seats · 180 × 90 cm",
+    "image": "/images/dune-dining.jpg",
+    "badge": "New"
+  },
+  {
+    "id": "collection-cloud",
+    "name": "Cloud Fluted Sideboard",
+    "category": "storage",
+    "subcategory": "Sideboards",
+    "material": "Oak",
+    "price": 31990,
+    "colors": [
+      {
+        "name": "Oak",
+        "hex": "#C6A476"
+      },
+      {
+        "name": "Walnut",
+        "hex": "#694632"
+      }
+    ],
+    "sizes": [
+      "160 × 42 × 74 cm"
+    ],
+    "features": [
+      "Soft-close doors",
+      "Adjustable shelves"
+    ],
+    "description": "Oak · 160 × 42 × 74 cm",
+    "image": "/images/cloud-sideboard.jpg",
+    "badge": "New"
+  },
+  {
+    "id": "collection-modular",
+    "name": "Linea Bookcase",
+    "category": "storage",
+    "subcategory": "Bookcases",
+    "material": "Oak",
+    "price": 16990,
+    "colors": [
+      {
+        "name": "Oak",
+        "hex": "#C6A476"
+      },
+      {
+        "name": "White",
+        "hex": "#FAFAF7"
+      }
+    ],
+    "sizes": [
+      "90 × 32 × 180 cm"
+    ],
+    "features": [
+      "Adjustable shelves",
+      "Open shelving"
+    ],
+    "description": "Oak · 90 × 32 × 180 cm",
+    "image": "/images/modular-bookcase.jpg",
+    "badge": "Bestseller"
+  },
+  {
+    "id": "desk-chair",
+    "name": "Executive Desk Chair",
+    "category": "chairs",
+    "subcategory": "Desk chairs",
+    "material": "Leather",
+    "price": 21990,
+    "colors": [
+      {
+        "name": "Cognac",
+        "hex": "#A36039"
+      },
+      {
+        "name": "Black",
+        "hex": "#282729"
+      }
+    ],
+    "sizes": [
+      "46–56 cm seat height"
+    ],
+    "features": [
+      "Swivel base",
+      "Adjustable height",
+      "Lumbar support"
+    ],
+    "description": "Leather · 46–56 cm seat height",
+    "image": "/images/desk-chair.jpg",
+    "badge": "Limited"
+  },
+  {
+    "id": "dining-chair",
+    "name": "Nordic Dining Chair",
+    "category": "chairs",
+    "subcategory": "Dining chairs",
+    "material": "Oak",
+    "price": 6490,
+    "colors": [
+      {
+        "name": "Oak",
+        "hex": "#C6A476"
+      },
+      {
+        "name": "Black",
+        "hex": "#282729"
+      }
+    ],
+    "sizes": [
+      "45 cm seat height"
+    ],
+    "features": [
+      "Solid wood",
+      "Curved back"
+    ],
+    "description": "Oak · 45 cm seat height",
+    "image": "/images/dining-chair.jpg",
+    "badge": "Sale",
+    "originalPrice": 7990
+  },
+  {
+    "id": "lounge-set",
+    "name": "Olive Curve Lounge Set",
+    "category": "chairs",
+    "subcategory": "Lounge chairs",
+    "material": "Leather",
+    "price": 27990,
+    "colors": [
+      {
+        "name": "Olive",
+        "hex": "#71764D"
+      },
+      {
+        "name": "Cognac",
+        "hex": "#A36039"
+      }
+    ],
+    "sizes": [
+      "86 cm wide"
+    ],
+    "features": [
+      "Deep seat",
+      "Padded seat"
+    ],
+    "description": "Leather · 86 cm wide",
+    "image": "/images/lounge-set.jpg"
+  },
+  {
+    "id": "loveseat",
+    "name": "Provence Linen Loveseat",
+    "category": "sofas",
+    "subcategory": "Loveseats",
+    "material": "Linen",
+    "price": 22990,
+    "colors": [
+      {
+        "name": "Sand",
+        "hex": "#CDBBA5"
+      },
+      {
+        "name": "White",
+        "hex": "#FAFAF7"
+      }
+    ],
+    "sizes": [
+      "2 seats · 150 cm"
+    ],
+    "features": [
+      "Washable covers",
+      "Removable cushions"
+    ],
+    "description": "Linen · 2 seats · 150 cm",
+    "image": "/images/loveseat.jpg"
+  },
+  {
+    "id": "modular-sectional",
+    "name": "Milano Sectional",
+    "category": "sofas",
+    "subcategory": "Sectionals",
+    "material": "Fabric",
+    "price": 54990,
+    "colors": [
+      {
+        "name": "Charcoal",
+        "hex": "#454545"
+      },
+      {
+        "name": "Cream",
+        "hex": "#E8DFCB"
+      }
+    ],
+    "sizes": [
+      "4 seats · 275 cm"
+    ],
+    "features": [
+      "Modular",
+      "Deep seat",
+      "Washable covers"
+    ],
+    "description": "Fabric · 4 seats · 275 cm",
+    "image": "/images/modular-sectional.jpg",
+    "badge": "Bestseller"
+  },
+  {
+    "id": "nav-collection",
+    "name": "Gallery Console Table",
+    "category": "tables",
+    "subcategory": "Console tables",
+    "material": "Walnut",
+    "price": 18990,
+    "colors": [
+      {
+        "name": "Walnut",
+        "hex": "#694632"
+      },
+      {
+        "name": "Black",
+        "hex": "#282729"
+      }
+    ],
+    "sizes": [
+      "120 × 32 cm"
+    ],
+    "features": [
+      "Built-in storage",
+      "Compact footprint"
+    ],
+    "description": "Walnut · 120 × 32 cm",
+    "image": "/images/gallery-console.jpg",
+    "badge": "Bestseller"
+  },
+  {
+    "id": "ottoman",
+    "name": "Mori Ottoman",
+    "category": "sofas",
+    "subcategory": "Ottomans",
+    "material": "Velvet",
+    "price": 8990,
+    "colors": [
+      {
+        "name": "Navy",
+        "hex": "#314564"
+      },
+      {
+        "name": "Terracotta",
+        "hex": "#AF5437"
+      }
+    ],
+    "sizes": [
+      "65 × 65 cm"
+    ],
+    "features": [
+      "Low profile",
+      "Padded top"
+    ],
+    "description": "Velvet · 65 × 65 cm",
+    "image": "/images/ottoman.jpg",
+    "badge": "New"
+  },
+  {
+    "id": "sage-lounge",
+    "name": "Haven Fabric Lounge Chair",
+    "category": "chairs",
+    "subcategory": "Lounge chairs",
+    "material": "Fabric",
+    "price": 15990,
+    "colors": [
+      {
+        "name": "Sage",
+        "hex": "#91A087"
+      },
+      {
+        "name": "Cream",
+        "hex": "#E8DFCB"
+      }
+    ],
+    "sizes": [
+      "85 cm wide"
+    ],
+    "features": [
+      "Deep seat",
+      "Washable covers"
+    ],
+    "description": "Fabric · 85 cm wide",
+    "image": "/images/sage-lounge.jpg"
+  },
+  {
+    "id": "terracotta-chair",
+    "name": "Terracotta Lounge Chair",
+    "category": "chairs",
+    "subcategory": "Lounge chairs",
+    "material": "Velvet",
+    "price": 18990,
+    "colors": [
+      {
+        "name": "Terracotta",
+        "hex": "#AF5437"
+      },
+      {
+        "name": "Cream",
+        "hex": "#E8DFCB"
+      }
+    ],
+    "sizes": [
+      "82 cm wide"
+    ],
+    "features": [
+      "Feather filling",
+      "Curved back"
+    ],
+    "description": "Velvet · 82 cm wide",
+    "image": "/images/terracotta-chair.jpg",
+    "badge": "New"
+  },
+  {
+    "id": "verde-chair",
+    "name": "Verde Modular Chair",
+    "category": "chairs",
+    "subcategory": "Lounge chairs",
+    "material": "Velvet",
+    "price": 23990,
+    "colors": [
+      {
+        "name": "Sage",
+        "hex": "#91A087"
+      },
+      {
+        "name": "Terracotta",
+        "hex": "#AF5437"
+      }
+    ],
+    "sizes": [
+      "90 cm wide"
+    ],
+    "features": [
+      "Modular",
+      "Low profile"
+    ],
+    "description": "Velvet · 90 cm wide",
+    "image": "/images/verde-chair.jpg",
+    "badge": "Bestseller"
+  },
+  {
+    "id": "arc-coffee",
+    "name": "Arc Marble Coffee Table",
+    "category": "tables",
+    "subcategory": "Coffee tables",
+    "material": "Marble",
+    "price": 24990,
+    "colors": [
+      {
+        "name": "White",
+        "hex": "#FAFAF7"
+      },
+      {
+        "name": "Cream",
+        "hex": "#E8DFCB"
+      }
+    ],
+    "sizes": [
+      "90 cm diameter"
+    ],
+    "features": [
+      "Round top",
+      "Pedestal base"
+    ],
+    "description": "Marble · 90 cm diameter",
+    "image": "/images/arc-coffee.jpg",
+    "badge": "Sale",
+    "originalPrice": 29990
+  },
+  {
+    "id": "loop-side",
+    "name": "Loop Side Table",
+    "category": "tables",
+    "subcategory": "Side tables",
+    "material": "Steel",
+    "price": 5990,
+    "colors": [
+      {
+        "name": "Black",
+        "hex": "#282729"
+      },
+      {
+        "name": "White",
+        "hex": "#FAFAF7"
+      }
+    ],
+    "sizes": [
+      "38 cm diameter"
+    ],
+    "features": [
+      "Round top",
+      "Compact footprint"
+    ],
+    "description": "Steel · 38 cm diameter",
+    "image": "/images/loop-side.jpg",
+    "badge": "Limited"
+  },
+  {
+    "id": "line-media",
+    "name": "Line Media Unit",
+    "category": "storage",
+    "subcategory": "Media units",
+    "material": "Walnut",
+    "price": 22990,
+    "colors": [
+      {
+        "name": "Walnut",
+        "hex": "#694632"
+      },
+      {
+        "name": "Black",
+        "hex": "#282729"
+      }
+    ],
+    "sizes": [
+      "150 × 40 × 46 cm"
+    ],
+    "features": [
+      "Cable management",
+      "Open shelving",
+      "Soft-close doors"
+    ],
+    "description": "Walnut · 150 × 40 × 46 cm",
+    "image": "/images/line-media.jpg",
+    "badge": "Sale",
+    "originalPrice": 27990
+  },
+  {
+    "id": "grove-wardrobe",
+    "name": "Grove Wardrobe",
+    "category": "storage",
+    "subcategory": "Wardrobes",
+    "material": "Walnut",
+    "price": 47990,
+    "colors": [
+      {
+        "name": "Walnut",
+        "hex": "#694632"
+      },
+      {
+        "name": "Oak",
+        "hex": "#C6A476"
+      }
+    ],
+    "sizes": [
+      "110 × 58 × 200 cm"
+    ],
+    "features": [
+      "Hanging rail",
+      "Adjustable shelves",
+      "Soft-close doors"
+    ],
+    "description": "Walnut · 110 × 58 × 200 cm",
+    "image": "/images/grove-wardrobe.jpg",
+    "badge": "Limited"
+  },
+  {
+    "id": "linen-king",
+    "name": "Alba Upholstered Bed",
+    "category": "beds",
+    "subcategory": "King beds",
+    "material": "Linen",
+    "price": 54990,
+    "colors": [
+      {
+        "name": "Cream",
+        "hex": "#E8DFCB"
+      },
+      {
+        "name": "Sand",
+        "hex": "#CDBBA5"
+      }
+    ],
+    "sizes": [
+      "King · 183 × 203 cm"
+    ],
+    "features": [
+      "Padded headboard",
+      "Low profile"
+    ],
+    "description": "Linen · King · 183 × 203 cm",
+    "image": "/images/linen-king.jpg",
+    "badge": "Bestseller"
+  },
+  {
+    "id": "oak-storage",
+    "name": "Nook Drawer Bed",
+    "category": "beds",
+    "subcategory": "Storage beds",
+    "material": "Oak",
+    "price": 38990,
+    "colors": [
+      {
+        "name": "Oak",
+        "hex": "#C6A476"
+      },
+      {
+        "name": "Walnut",
+        "hex": "#694632"
+      }
+    ],
+    "sizes": [
+      "Queen · 152 × 203 cm"
+    ],
+    "features": [
+      "Built-in storage",
+      "Solid wood"
+    ],
+    "description": "Oak · Queen · 152 × 203 cm",
+    "image": "/images/oak-storage.jpg",
+    "badge": "Sale",
+    "originalPrice": 46990
+  },
+  {
+    "id": "frame-canopy",
+    "name": "Frame Canopy Bed",
+    "category": "beds",
+    "subcategory": "Canopy beds",
+    "material": "Steel",
+    "price": 32990,
+    "colors": [
+      {
+        "name": "Black",
+        "hex": "#282729"
+      },
+      {
+        "name": "White",
+        "hex": "#FAFAF7"
+      }
+    ],
+    "sizes": [
+      "Queen · 152 × 203 cm"
+    ],
+    "features": [
+      "Four-poster frame",
+      "Raised base"
+    ],
+    "description": "Steel · Queen · 152 × 203 cm",
+    "image": "/images/frame-canopy.jpg",
+    "badge": "Limited"
+  },
+  {
+    "id": "moss-daybed",
+    "name": "Moss Daybed",
+    "category": "beds",
+    "subcategory": "Daybeds",
+    "material": "Linen",
+    "price": 19990,
+    "colors": [
+      {
+        "name": "Sage",
+        "hex": "#91A087"
+      },
+      {
+        "name": "Cream",
+        "hex": "#E8DFCB"
+      }
+    ],
+    "sizes": [
+      "Single · 90 × 190 cm"
+    ],
+    "features": [
+      "Removable cushions",
+      "Raised base"
+    ],
+    "description": "Linen · Single · 90 × 190 cm",
+    "image": "/images/moss-daybed.jpg",
+    "badge": "New"
+  },
+  {
+    "id": "bay-dining",
+    "name": "Bay Dining Set",
+    "category": "outdoor",
+    "subcategory": "Dining sets",
+    "material": "Teak",
+    "price": 56990,
+    "colors": [
+      {
+        "name": "Teak",
+        "hex": "#AE784E"
+      },
+      {
+        "name": "Cream",
+        "hex": "#E8DFCB"
+      }
+    ],
+    "sizes": [
+      "4 seats · 140 × 80 cm"
+    ],
+    "features": [
+      "Weather resistant",
+      "Solid wood",
+      "Removable cushions"
+    ],
+    "description": "Teak · 4 seats · 140 × 80 cm",
+    "image": "/images/bay-dining.jpg",
+    "badge": "New"
+  },
+  {
+    "id": "cove-lounger",
+    "name": "Cove Sun Lounger",
+    "category": "outdoor",
+    "subcategory": "Sun loungers",
+    "material": "Teak",
+    "price": 23990,
+    "colors": [
+      {
+        "name": "Teak",
+        "hex": "#AE784E"
+      },
+      {
+        "name": "Cream",
+        "hex": "#E8DFCB"
+      }
+    ],
+    "sizes": [
+      "195 × 68 cm"
+    ],
+    "features": [
+      "Adjustable back",
+      "Solid wood",
+      "Removable cushions"
+    ],
+    "description": "Teak · 195 × 68 cm",
+    "image": "/images/cove-lounger.jpg",
+    "badge": "Sale",
+    "originalPrice": 29990
+  },
+  {
+    "id": "tide-sofa",
+    "name": "Tide Rope Sofa",
+    "category": "outdoor",
+    "subcategory": "Outdoor sofas",
+    "material": "Woven rope",
+    "price": 39990,
+    "colors": [
+      {
+        "name": "Cream",
+        "hex": "#E8DFCB"
+      },
+      {
+        "name": "Sand",
+        "hex": "#CDBBA5"
+      }
+    ],
+    "sizes": [
+      "3 seats · 198 cm"
+    ],
+    "features": [
+      "Weather resistant",
+      "Washable covers",
+      "Removable cushions"
+    ],
+    "description": "Woven rope · 3 seats · 198 cm",
+    "image": "/images/tide-sofa.jpg",
+    "badge": "Limited"
+  },
+  {
+    "id": "piazza-bistro",
+    "name": "Piazza Bistro Set",
+    "category": "outdoor",
+    "subcategory": "Dining sets",
+    "material": "Steel",
+    "price": 9990,
+    "colors": [
+      {
+        "name": "Black",
+        "hex": "#282729"
+      },
+      {
+        "name": "Sage",
+        "hex": "#91A087"
+      }
+    ],
+    "sizes": [
+      "2 seats · 60 cm table"
+    ],
+    "features": [
+      "Foldable",
+      "Weather resistant"
+    ],
+    "description": "Steel · 2 seats · 60 cm table",
+    "image": "/images/piazza-bistro.jpg",
+    "badge": "Bestseller"
+  }
+]
