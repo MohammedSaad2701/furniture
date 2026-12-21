@@ -38,6 +38,10 @@ test('store, account isolation, guest merge and logout', async t => {
   await request('selection', { action: 'quantity', id, quantity: -1 }, 400)
   await request('selection', { action: 'add', id, price: 1 })
   await request('selection', { action: 'toggle', id })
+  for (const product of products.slice(1)) {
+    await request('selection', { action: 'add', id: product.id })
+    await request('selection', { action: 'toggle', id: product.id })
+  }
   const guest = cookie
   const account = await request('signup', credentials)
   assert.notEqual(cookie, guest)
@@ -53,7 +57,11 @@ test('store, account isolation, guest merge and logout', async t => {
   assert.deepEqual((await request('store')).items, [])
   await request('login', { ...credentials, password: 'incorrect' }, 401)
   await request('selection', { action: 'add', id })
-  await request('login', credentials)
+  const restored = await request('login', credentials)
+  assert.deepEqual(restored.favorites, products)
+  assert.deepEqual(restored.items, products.map(product => ({
+    ...product, quantity: product.id === id ? 2 : 1,
+  })))
   assert.equal((await request('store')).items[0].quantity, 2)
   assert.deepEqual(await request('orders'), [])
   await request('logout', {})
@@ -104,11 +112,16 @@ test('MongoDB reconnect and checkout with a simulated payment provider', async t
   const { id, price } = (await request('store')).products[0]
   await request('signup', { email: 'test@example.invalid', password: 'local-test-123' })
   await request('selection', { id, action: 'quantity', quantity: 2 })
+  const before = (await request('store')).products
+  await db.products.deleteOne({ _id: before[1].id })
+  await db.products.updateOne({ _id: before[2].id }, { $set: { price: 12345 } })
   await new Promise(resolve => server.close(resolve))
   await db.client.close()
   db = await openDatabase(uri)
   await start()
   const restored = await request('store')
+  assert.deepEqual(restored.products, before.map((product, index) =>
+    index === 2 ? { ...product, price: 12345 } : product))
   assert.equal(restored.user.email, 'test@example.invalid')
   assert.equal(restored.items[0].quantity, 2)
   await request('razorpay-order', { amount: 1 })

@@ -6,13 +6,15 @@ restarts and `npm test` for integration tests. Open the storefront on port
 
 ## MongoDB
 
-Start MongoDB locally before starting the API. On this Mac the Homebrew
+For local development without Atlas, start MongoDB before starting the API. On this Mac the Homebrew
 service is already installed. The default URI is
 `mongodb://127.0.0.1:27017/forma_store`. To use another MongoDB instance,
-copy .env.example to .env and change MONGODB_URI, including a database name.
+copy .env.example to .env and change MONGODB_URI, using your connection string. If the URI omits a database name, the API uses
+`forma_store` on that server.
 Keep credentials in backend/.env only.
 
-The products collection is seeded from products.json when empty. The accounts
+At startup, missing products are inserted from products.json. Existing records
+are preserved. Archive products with `archived: true` to keep them hidden. The accounts
 collection holds password hashes, session digests, cart quantities and favorites.
 Guest documents expire automatically. The orders and subscribers collections
 hold order history and newsletter subscriptions. Tests create and remove

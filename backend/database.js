@@ -7,7 +7,9 @@ export async function openDatabase(uri = process.env.MONGODB_URI || defaultUri, 
   const client = new MongoClient(uri, { serverSelectionTimeoutMS: 5000 })
   try {
     await client.connect()
-    const db = client.db()
+    // Atlas connection strings can omit the database path.
+    const hasDatabase = /^mongodb(?:\+srv)?:\/\/[^/?]+\/[^?]+/i.test(uri)
+    const db = hasDatabase ? client.db() : client.db('forma_store')
     if (db.databaseName === 'test') throw new Error('Include a dedicated database name in MONGODB_URI.')
     const accounts = db.collection('accounts')
     const products = db.collection('products')
@@ -18,7 +20,7 @@ export async function openDatabase(uri = process.env.MONGODB_URI || defaultUri, 
     await accounts.createIndex({ guestExpires: 1 }, { expireAfterSeconds: 0 })
     await orders.createIndex({ account: 1, created_at: -1 })
     await orders.createIndex({ payment: 1 }, { unique: true, sparse: true })
-    if (seed && !await products.findOne({})) {
+    if (seed) {
       const catalog = JSON.parse(readFileSync(new URL('./products.json', import.meta.url), 'utf8'))
       await products.bulkWrite(catalog.map((product, position) => ({
         updateOne: { filter: { _id: product.id }, update: { $setOnInsert: { ...product, position } }, upsert: true },
