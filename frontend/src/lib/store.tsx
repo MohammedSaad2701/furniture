@@ -15,10 +15,25 @@ type Context = Store & {
 }
 
 export async function api<T>(path: string, body?: object): Promise<T> {
-  const response = await fetch('/api/' + path, body ? {
-    method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body),
-  } : {})
+  const timeout = AbortSignal.timeout(15000)
+  let response: Response
+  try {
+    response = await fetch('/api/' + path, {
+      ...(body ? {
+        method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body),
+      } : {}),
+      signal: timeout,
+    })
+  } catch (error) {
+    if (timeout.aborted) {
+      throw new Error('Store request timed out. Check that the API and database are running.')
+    }
+    throw error
+  }
   const data = await response.json().catch(() => null)
+  if (timeout.aborted) {
+    throw new Error('Store request timed out. Check that the API and database are running.')
+  }
   if (!response.ok || !data) throw new Error(data?.error || 'Store unavailable. Please try again.')
   return data
 }
