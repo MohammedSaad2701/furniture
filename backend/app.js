@@ -19,11 +19,14 @@ async function hash(password, salt) {
 
 export function createApp(db) {
   const app = express()
+  const onRender = process.env.RENDER_EXTERNAL_HOSTNAME === 'forma-ys31.onrender.com'
+  const storefront = onRender ? 'https://forma-theta-weld.vercel.app' : undefined
+  const appOrigin = process.env.APP_ORIGIN?.replace(/\/$/, '') || storefront
   app.disable('x-powered-by')
   app.use((req, res, next) => {
     res.set('Cache-Control', 'no-store')
     if (req.method !== 'GET' && (!req.is('application/json') ||
-        (req.headers.origin && req.headers.origin !== (process.env.APP_ORIGIN || 'http://' + req.headers.host)))) {
+        (req.headers.origin && req.headers.origin !== (appOrigin || 'http://' + req.headers.host)))) {
       return res.status(403).json({ error: 'Invalid request origin or content type.' })
     }
     next()
@@ -41,7 +44,7 @@ export function createApp(db) {
     const token = randomBytes(32).toString('hex')
     res.cookie(cookie, token, {
       httpOnly: true, sameSite: 'lax', maxAge: lifetime, path: '/',
-      secure: process.env.NODE_ENV === 'production',
+      secure: onRender || process.env.NODE_ENV === 'production',
     })
     return { digest: digest(token), expires: new Date(Date.now() + lifetime) }
   }

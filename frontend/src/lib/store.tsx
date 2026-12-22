@@ -15,7 +15,8 @@ type Context = Store & {
 }
 
 export async function api<T>(path: string, body?: object): Promise<T> {
-  const timeout = AbortSignal.timeout(15000)
+  // Allow the Render service to wake up on the initial catalog request.
+  const timeout = AbortSignal.timeout(path === 'store' ? 90000 : 15000)
   let response: Response
   try {
     response = await fetch('/api/' + path, {
