@@ -2,7 +2,7 @@
 
 Run `npm ci`, then `npm start` from backend. Use `npm run dev` for automatic
 restarts and `npm test` for integration tests. Open the storefront on port
-3000. The API listens on 127.0.0.1 port 3001.
+3000. The API binds to `0.0.0.0` and defaults to port 3001.
 
 ## MongoDB
 
