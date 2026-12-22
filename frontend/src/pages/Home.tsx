@@ -15,7 +15,7 @@ export default function Home() {
         </picture>
         <div className="absolute inset-0 -z-10 bg-linear-to-t from-black/70 via-transparent to-black/45" />
         <div className="mx-auto w-full max-w-7xl px-6 pt-20 pb-12 sm:pb-16 lg:px-8 lg:pb-28">
-          <p className="mb-5 text-xs uppercase tracking-[0.3em]">Designed in Belgium</p>
+          <p className="mb-5 text-xs uppercase tracking-[0.3em]">DESIGNED IN INDIA</p>
           <h1 className="font-serif text-5xl leading-[1.05] sm:text-7xl lg:text-8xl">
             Furniture for<br /><em>modern living</em>
           </h1>
